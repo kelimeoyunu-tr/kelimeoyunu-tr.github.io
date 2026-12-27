@@ -309,6 +309,8 @@ dialog h3,.tab h3{margin:6px 0 0;font-size:19px}
 .code{background:var(--soft);border-radius:14px;padding:14px;display:grid;gap:10px;justify-items:center;text-align:center}
 .code strong{font-size:30px;letter-spacing:.08em;line-height:1.1;overflow-wrap:anywhere}
 .note{font-size:15px;line-height:1.4}
+#yedekalan:not(:empty){display:grid;gap:10px;background:var(--soft);border-radius:14px;padding:14px}
+#yedekalan textarea{width:100%;height:92px;resize:none;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);font:400 16px/1.35 ui-monospace,Menlo,monospace;padding:10px;overflow-wrap:anywhere}
 .links{display:grid}.links button{display:flex;justify-content:space-between;align-items:center;min-height:50px;text-align:left;font-size:17px;font-weight:500;border-bottom:1px solid var(--soft)}.links span{font-size:24px;line-height:1}
 #dlg.sayfa{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;border-radius:0;padding:0;background:var(--bg);color:var(--white)}
 #dlg.sayfa .panel{height:100%;max-height:none;padding:0;gap:0;align-content:start;background:none;color:inherit}
@@ -726,6 +728,7 @@ const METIN = {
     ['Çerezler ve yerel kayıt', 'Reklam ya da analiz çerezi kullanılmaz. İlerlemen cihazının yerel kaydında tutulur. Bu kayıt oyunun çalışması için gereklidir.'],
     ['İzinler', 'Oyun kamera, mikrofon, konum, rehber, bildirim ya da dosya izni istemez.', 'Android uygulamasının internet izni de yoktur, oyun internetsiz çalışır.'],
     ['Telefonun yedeği', 'Telefonunda yedekleme açıksa Android, ilerlemeni kendi Google hesabının yedeğine koyabilir. Böylece yeni telefonda geri gelebilir.', 'Bu yedeği geliştirici göremez. Yedeklemeyi telefonunun ayarlarından kapatabilirsin.'],
+    ['Yedek kodu', "Ayarlar'daki İlerlememi yedekle düğmesi, oyun kaydını senin saklayacağın bir koda çevirir. Kod cihazında hazırlanır, geliştiriciye gönderilmez.", 'Kodda altının, bulduğun kelimeler ve ayarların gibi oyun kaydı bulunur; adın ya da iletişim bilgin bulunmaz. Kodu nerede saklayacağına sen karar verirsin.'],
     ['İnternet sitesi', 'Oyunun site sürümü GitHub Pages üzerinde durur. GitHub güvenlik için IP adresini kaydeder. İlerlemen yine tarayıcında kalır.'],
     ['Paylaşma', 'Sonucunu ya da kelime kodunu paylaşırsan, yalnızca seçtiğin uygulamaya ve kişiye gider.'],
     ['Güvenlik', 'Oyun kaydın geliştiricinin bir sunucusunda durmaz. Oyunda hesap ve şifre yoktur. Cihazının ekran kilidi kaydını da korur.'],
@@ -737,7 +740,7 @@ const METIN = {
   kosul: { ad: 'Kullanım koşulları', giris: 'Oyunu kullanarak bu koşulları kabul etmiş olursun.', kart: [
     ['Hizmet', `${OYUN}, gizli Türkçe kelimeleri tahmin ettiğin ücretsiz bir oyundur. Bu sürümde reklam ve gerçek parayla satış yoktur.`],
     ['Altın, joker ve ödüller', 'Altın, joker, tema ve rozetler yalnızca oyunun içinde geçer. Gerçek para değildir, paraya çevrilemez ve başkasına aktarılamaz.', 'Şans çarkı günde bir kez ücretsiz çevrilir ve yalnızca oyun içi ödül verir.'],
-    ['İlerlemen', 'İlerlemen cihazında durur. Oyunu kaldırırsan, verilerini silersen ya da cihazın bozulursa kaybolabilir. Kaybolan ilerleme geliştirici tarafından geri getirilemez.'],
+    ['İlerlemen', 'İlerlemen cihazında durur. Oyunu kaldırırsan, verilerini silersen ya da cihazın bozulursa kaybolabilir. Kaybolan ilerleme geliştirici tarafından geri getirilemez. Önlem olarak Ayarlar bölümünden yedek kodu alabilirsin.'],
     ['Kelimeler ve anlamlar', 'Kelime listesi, anlamlar ve İngilizce karşılıklar eğlence içindir. Eksik ya da hatalı olabilir, resmi bir sözlüğün yerini tutmaz.'],
     ['Kurallar', 'Oyunu bozmak, güvenliğini aşmaya çalışmak ya da başkalarını yanıltacak kopyalarını yayınlamak yasaktır.'],
     ['Fikri haklar', 'Oyunun tasarımı, çizimleri ve anlam yazıları geliştiriciye aittir. Açık kaynaklardan alınan bölümler kendi lisanslarına tabidir. Ayrıntılar Kaynaklar ve lisanslar sayfasında yazılıdır.'],
@@ -2043,9 +2046,67 @@ function drawSettings() {
       const label = has ? t.name : !asked ? `${t.name}<span class="coin">${COIN}${t.cost}</span>` : coins() < t.cost ? `${t.cost - coins()} altın eksik` : `${t.cost} altına al?`;
       return `<button data-tema-id="${t.id}" aria-pressed="${cfg.theme === t.id}"><span class="d" style="background:${t.c}"></span><span>${label}</span></button>`;
     }).join('')}</div>
+    <h3>İlerlemen</h3>
+    <p class="note">Kısayolu silmeden ya da telefon değiştirmeden önce yedek kodunu al. Yeni yerde kodu yapıştırınca altının, defterin ve rozetlerin geri gelir.</p>
+    <div class="opts"><button id="yedek">İlerlememi yedekle</button><button id="yukle">Yedeği geri yükle</button></div>
+    <div id="yedekalan"></div>
     <h3>Hakkında</h3>
     <div class="links">${Object.entries(METIN).map(([k, { ad }]) => `<button data-metin="${k}">${ad}<span aria-hidden="true">›</span></button>`).join('')}</div>
     <div class="acts"><button class="go" id="close">Tamam</button><button id="reset">${sure ? 'Emin misin? Sıfırlamak için yine bas' : 'İstatistikleri sıfırla'}</button></div>`;
+}
+/* Yedek kodu: bütün kayıt tek bir yazıya çevrilir, oyuncu saklar ve başka yerde yapıştırır. Hiçbir yere gönderilmez.
+   Biçim: YEDEK-z ya da d (sıkıştırılmış, düz), base64url, sağlama */
+const toCode = bytes => { let t = ''; for (let i = 0; i < bytes.length; i += 8192) t += String.fromCharCode(...bytes.subarray(i, i + 8192)); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const checkOf = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return h.toString(36).padStart(7, '0'); };
+async function readAll(stream, most) {
+  const parts = [], r = stream.getReader(); let size = 0;
+  for (;;) { const { done, value } = await r.read(); if (done) break; size += value.length; if (size > most) { r.cancel().catch(() => {}); throw new Error('büyük'); } parts.push(value); }
+  const out = new Uint8Array(size); let at = 0; for (const p of parts) { out.set(p, at); at += p.length; } return out;
+}
+async function makeBackup() {
+  const raw = new TextEncoder().encode(JSON.stringify(all()));
+  let kind = 'd', bytes = raw;
+  try { bytes = await readAll(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate')), 4e6); kind = 'z'; } catch { bytes = raw; }  // eski telefonlarda sıkıştırma yok
+  const body = kind + toCode(bytes);
+  return `YEDEK-${body}.${checkOf(body)}`;
+}
+/* Geçerliyse kaydı, değilse null verir */
+async function readBackup(text) {
+  try {
+    const m = text.length < 3e6 && text.replace(/\s/g, '').match(/YEDEK-(([zd])([\w-]+))\.([0-9a-z]{7})/);
+    if (!m || checkOf(m[1]) !== m[4]) return null;
+    let bytes = Uint8Array.from(atob(m[3].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    if (m[2] === 'z') bytes = await readAll(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate')), 4e6);
+    const data = JSON.parse(new TextDecoder().decode(bytes));
+    if (!isPlain(data)) return null;
+    const clean = saneAll(data);
+    return typeof clean.altin === 'number' || clean.puan ? clean : null;
+  } catch { return null; }
+}
+async function showBackup() {
+  const code = await makeBackup(), area = $('yedekalan');
+  if (!area) return;
+  area.innerHTML = '<p class="note" role="status" id="yedeksonuc"></p><textarea id="yedekkod" readonly aria-label="Yedek kodun"></textarea><button class="go2" id="yedekkopya">Kodu kopyala</button>';
+  $('yedekkod').value = code; $('yedekkod').onfocus = () => $('yedekkod').select();
+  area.scrollIntoView({ block: 'nearest' });
+  copyBackup();
+}
+async function copyBackup() {
+  const ok = await toClipboard($('yedekkod').value);
+  if ($('yedeksonuc')) $('yedeksonuc').innerHTML = ok ? '<b>Kod kopyalandı.</b> Şimdi Notlar gibi bir yere yapıştırıp sakla. Kod kaybolursa ilerlemen geri gelmez.' : '<b>Kendiliğinden kopyalanamadı.</b> Aşağıdaki kodun tamamını seçip kopyala.';
+}
+function askRestore() {
+  $('yedekalan').innerHTML = '<p class="note" role="status" id="yedeksonuc">Sakladığın kodun tamamını buraya yapıştır. Şimdiki ilerlemen silinmez, ikisi birleşir.</p><textarea id="yedekgir" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Yedek kodu" placeholder="YEDEK-..."></textarea><button class="go2" id="yedekgeri">Geri yükle</button>';
+  $('yedekgir').focus({ preventScroll: true }); $('yedekalan').scrollIntoView({ block: 'nearest' });
+}
+async function restore() {
+  const data = await readBackup($('yedekgir').value);
+  if (!$('yedeksonuc')) return;
+  if (!data) { SOUND.bad(); $('yedeksonuc').innerHTML = '<b>Kod okunamadı.</b> Kodun başından sonuna kadar tamamını yapıştırdığından emin ol.'; return; }
+  if (busy) return;
+  if (!$('game').hidden) home();
+  adopt(merge(data, all())); cloudSoon();
+  $('dlg').close(); showTab('play'); SOUND.coin(); say('İlerlemen geri geldi', 3200);
 }
 /* Bilgilendirme sayfaları ayarların üstünde tam ekran açılır, geri oku aynı yere döner */
 let setAt = 0, reading = '';
@@ -2071,6 +2132,10 @@ $('dlgin').onclick = e => {
   if ('geri' in b.dataset) return closeText();
   if (b.dataset.ist) { allStats(+b.dataset.ist); return $('dlgin').querySelector(`[data-ist="${b.dataset.ist}"]`).focus({ preventScroll: true }); }
   if (b.id === 'dene') return trySound();
+  if (b.id === 'yedek') return showBackup();
+  if (b.id === 'yukle') return askRestore();
+  if (b.id === 'yedekkopya') return copyBackup();
+  if (b.id === 'yedekgeri') return restore();
   const { sw, keys, temaId } = b.dataset, top = $('dlgin').scrollTop;
   if (sw) cfg[sw] = !cfg[sw];
   if (keys) cfg.keys = keys;
