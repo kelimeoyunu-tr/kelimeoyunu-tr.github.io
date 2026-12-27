@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Harfbaz</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Türkçe kelime tahmin oyunu: 3-7 harfli kelimeler, günün kelimesi, merdiven ve daha fazlası.">
 <meta property="og:title" content="Harfbaz: Kelime Tahmin Oyunu">
 <meta property="og:description" content="Gizli kelimeyi bulabilir misin? 3-7 harfli Türkçe kelimeler.">
@@ -884,7 +885,53 @@ const calm = { get matches() { return less.matches || !cfg.motion; } };
 
 /* Kayıt: bellekte durur, tarayıcıya ve oyuncunun hesabına yazılır (bkz. Hesaba kayıt) */
 const mem = {};
-try { for (const k of Object.keys(localStorage)) if (k.startsWith('kelime-') && k !== 'kelime-bulut') mem[k.slice(7)] = localStorage.getItem(k); } catch {}
+/* Bozulmuş ya da dışarıdan değiştirilmiş kayıt oyunu açılmaz yapmasın, sayfaya kod da sokamasın:
+   her kaydın biçimi okunurken denetlenir, uymayan parça atılır ve o bölüm baştan başlar */
+const isWord = w => typeof w === 'string' && /^[A-ZÇĞİÖŞÜ]{3,7}$/.test(w);
+const isPlain = v => !!v && typeof v === 'object' && !Array.isArray(v);
+function scrub(v, deep = 0) {
+  if (typeof v === 'string') return /[<>"&]/.test(v) || v.length > 200 ? '' : v;
+  if (typeof v === 'number') return Number.isFinite(v) ? Math.max(-1e9, Math.min(1e9, v)) : 0;
+  if (typeof v === 'boolean') return v;
+  if (!v || typeof v !== 'object' || deep > 4) return null;
+  if (Array.isArray(v)) return v.map(x => scrub(x, deep + 1));
+  return Object.fromEntries(Object.entries(v).filter(([k]) => /^[\wçğıöşüÇĞİÖŞÜ-]{1,40}$/.test(k) && k !== '__proto__').map(([k, x]) => [k, scrub(x, deep + 1)]));
+}
+const numbers = (v, also) => Object.fromEntries(Object.entries(v).filter(([k, x]) => typeof x === 'number' || also?.(k, x)));
+/* Geçerliyse temizlenmiş değeri, değilse undefined verir */
+function sane(k, raw) {
+  if (/^merdiven(-skor)?$|^gunluk$|^takvim$|^bedava$|^test$|^sayac$/.test(k) && isPlain(raw)) {
+    const o = k === 'takvim' ? numbers(scrub(raw), () => false) : numbers(Object.fromEntries(Object.entries(raw).map(([a, x]) => [a, a === 't' && Number.isFinite(x) ? x : scrub(x)])));
+    if (k === 'takvim') for (const d in o) if (!(+d > 18000 && +d < 40000)) delete o[d];
+    return k === 'merdiven' && !(Number.isInteger(o.step) && o.step >= 3 && o.step <= 7) ? undefined : o;
+  }
+  const v = scrub(raw);
+  if (/^(altin|puan|rekor|tanitim)$/.test(k)) return typeof raw === 'number' && v >= 0 ? Math.floor(v) : undefined;
+  if (k === 'son') return Number.isInteger(v) && v >= 3 && v <= 7 ? v : undefined;
+  if (k === 'hediye' || k === 'destek') return typeof v === 'string' ? v : undefined;
+  if (k === 'ayar') return isPlain(v) ? Object.fromEntries(Object.entries(v).filter(([a, x]) => a === 'keys' ? x === 'q' || x === 'f' : typeof x === (['theme', 'motif', 'tas'].includes(a) ? 'string' : 'boolean'))) : undefined;
+  if (/oyun/.test(k)) {
+    if (!isPlain(v) || !isWord(v.word) || v.word2 && (!isWord(v.word2) || v.word2.length !== v.word.length)) return undefined;
+    const list = x => Array.isArray(x) && x.every(y => typeof y === 'string');
+    if (!Array.isArray(v.rows) || v.rows.length > 12 || !v.rows.every(w => isWord(w) && w.length === v.word.length)) return undefined;
+    if (!list(v.used)) v.used = [];
+    if (!list(v.out)) v.out = [];
+    if (!isPlain(v.hints)) v.hints = {};
+    if (typeof v.cur !== 'string' || v.cur && !(/^[A-ZÇĞİÖŞÜ]{1,7}$/.test(v.cur) && v.cur.length <= v.word.length)) v.cur = '';
+    if (v.max != null && !(Number.isInteger(v.max) && v.max > 0 && v.max <= 10)) delete v.max;
+    if (!isPlain(v.prize) || typeof v.prize.total !== 'number' || typeof v.prize.why !== 'string') v.prize = null;
+    if (!Array.isArray(v.extra) || !v.extra.every(x => Array.isArray(x) && x.length === 2)) delete v.extra;
+    if (!isPlain(v.run)) delete v.run;
+    return v;
+  }
+  if (/^ist-[3-7]$/.test(k)) return isPlain(v) ? numbers(v, (a, x) => a === 'dist' && Array.isArray(x) && x.length <= 12 && x.every(y => typeof y === 'number')) : undefined;
+  if (k === 'gorev') return isPlain(v) && typeof v.day === 'number' && isPlain(v.n) && Array.isArray(v.done) ? { day: v.day, n: numbers(v.n), done: v.done.filter(x => typeof x === 'string') } : undefined;
+  if (/^(defter|gorulen-.*|konu-.*)$/.test(k)) return Array.isArray(v) ? v.filter(isWord) : undefined;
+  if (/^(rozet|konular|motifler|temalar|taslar)$/.test(k)) return Array.isArray(v) ? v.filter(x => typeof x === 'string' && x) : undefined;
+  return v ?? undefined;
+}
+const saneAll = data => Object.fromEntries(Object.entries(data).map(([k, v]) => [k, sane(k, v)]).filter(([, v]) => v !== undefined));
+try { for (const k of Object.keys(localStorage)) if (k.startsWith('kelime-') && k !== 'kelime-bulut') { try { const v = sane(k.slice(7), JSON.parse(localStorage.getItem(k))); if (v !== undefined) mem[k.slice(7)] = JSON.stringify(v); } catch {} } } catch {}
 const keep = (k, text) => { try { localStorage.setItem('kelime-' + k, text); } catch {} };
 const store = {
   get(k, d) { try { return JSON.parse(mem[k] ?? 'null') ?? d; } catch { return d; } },
@@ -929,7 +976,8 @@ const save = () => { if (mode !== 'timed') store.set(slot(), g); };
 
 /* Günün kelimesi: tarihten hesaplanır, aynı gün herkese aynı kelime çıkar */
 const dayNo = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
-const dailyWord = day => { const a = words[5].answers; return a[(day * 197 + 31) % a.length]; };
+const DAILY = 483;  // günün kelimesi yalnızca ilk 483 kelimeden seçilir: sürümler arasında aynı kalsın
+const dailyWord = day => { const a = words[5].answers.slice(0, DAILY); return a[(day * 197 + 31) % a.length]; };
 const daily = () => ({ last: 0, streak: 0, max: 0, ...store.get('gunluk', {}) });
 const untilTomorrow = () => { const a = new Date(), b = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 1), m = Math.ceil((b - a) / 6e4); return m >= 60 ? `${Math.floor(m / 60)} saat ${m % 60} dakika` : `${m} dakika`; };
 
@@ -1060,7 +1108,8 @@ function deal(word, more) { n = word.length; g = { ...fresh(word), hard: cfg.har
 function newGame() {
   const pool = words[n].answers;
   let seen = store.get('gorulen-' + n, []);
-  let free = pool.filter(w => !seen.includes(w));
+  const old = new Set(seen);
+  let free = pool.filter(w => !old.has(w));
   if (!free.length) { seen = []; free = pool; }
   const word = pick(free);
   store.set('gorulen-' + n, [...seen, word]);
@@ -1070,7 +1119,7 @@ function newGame() {
 const stepMarks = at => SIZES.map(({ s }, i) => `<i class="${s < at ? 'done' : s === at ? 'now' : ''}" style="--i:${i}">${s}</i>`).join('');
 const usable = o => o && words[o.word.length]?.valid.has(o.word) && (!o.word2 || words[o.word.length].valid.has(o.word2));
 /* Modu değiştirir, kayıtlı oyunu yükler */
-function load(m, size) { mode = m; if (size) n = size; g = m === 'timed' ? null : store.get(slot(), null); if (!usable(g)) g = null; if (g) { g = { ...fresh(g.word), ...g }; n = g.word.length; } }
+function load(m, size) { mode = m; if (size) n = size; g = m === 'timed' ? null : store.get(slot(), null); if (!usable(g) || m === 'mean' && !words[g.word.length].info.has(g.word)) g = null; if (g) { g = { ...fresh(g.word), ...g }; n = g.word.length; } }
 function show() {
   $('home').hidden = true; $('game').hidden = false; $('over').hidden = true; drawBackdrop();
   drawCoins(); draw(); drawInfo();
@@ -1114,7 +1163,7 @@ function openTopic(t) {
   if (!words[5]) return;
   topic = t;
   load('topic');
-  if (!g || over()) { const got = found(t); deal(pick(packWords(t).filter(w => !got.includes(w)))); }
+  if (!g || over()) { const got = found(t), rest = packWords(t).filter(w => !got.includes(w)); deal(pick(rest.length ? rest : packWords(t))); }
   show();
 }
 
@@ -1125,7 +1174,9 @@ function openMean() {
   load('mean');
   if (!g || over()) {
     const all = CLUE.sizes.flatMap(z => words[z].answers).filter(clean);
-    let seen = store.get('gorulen-anlam', []), free = all.filter(w => !seen.includes(w));
+    let seen = store.get('gorulen-anlam', []);
+    const old = new Set(seen);
+    let free = all.filter(w => !old.has(w));
     if (!free.length) { seen = []; free = all; }
     const w = pick(free);
     store.set('gorulen-anlam', [...seen, w]);
@@ -1649,6 +1700,7 @@ function nextLabel() {
   return !won() ? 'Yeniden dene' : n < 7 ? 'Devam et' : `${lap()}. tura başla`;
 }
 function showEnd() {
+  g.prize ??= { total: 0, why: '' };  // uygulama tam oyun biterken kapandıysa ödül yazılmamış olabilir
   const w = won(), k = g.used.length;
   const praise = ['Tek seferde!', 'Müthiş!', 'Harika!', 'Çok iyi!', 'Güzel!', 'Son anda!', 'Joker kurtardı!'][g.rows.length - 1];
   const line = w ? `${g.rows.length}. denemede, ${k ? k + ' jokerle' : 'jokersiz'} buldun.` : mode === 'climb' ? 'Doğru kelime buydu. Şimdi 3 harften yeniden başla.' : mode === 'daily' ? 'Doğru kelime buydu. Yarın yenisi var.' : mode === 'duo' ? 'Doğru kelimeler bunlardı.' : 'Doğru kelime buydu. Sıradakini bulursun.';
@@ -2189,7 +2241,7 @@ function merge(far, near) {
 }
 function adopt(data) {
   for (const k of Object.keys(mem)) if (!(k in data)) { delete mem[k]; try { localStorage.removeItem('kelime-' + k); } catch {} }
-  for (const k in data) { mem[k] = JSON.stringify(data[k]); keep(k, mem[k]); }
+  for (const k in data) { const v = sane(k, data[k]); if (v === undefined) continue; mem[k] = JSON.stringify(v); keep(k, mem[k]); }
   Object.assign(cfg, store.get('ayar', {}));
   applyCfg();
   if (g) drawCoins(); else { drawSizes(); if (tab === 'shop') drawShop(); }
@@ -2200,7 +2252,7 @@ function fromCloud(snap) {
   ready = true;
   if (d && d.rev !== synced.rev && !mine.has(d.rev)) {
     const clean = synced.rev && sum() === synced.sum;
-    adopt(clean ? d.veri : merge(d.veri, all()));
+    adopt(clean ? d.veri : merge(saneAll(d.veri), all()));
     if (clean || JSON.stringify(all()) === JSON.stringify(d.veri)) setSynced(d.rev, sum());
   }
   setState('ok');
@@ -2275,7 +2327,7 @@ if (location.hash.startsWith('#kayit=')) {
     const text = new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(7).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
     const data = JSON.parse(text);
     if (JSON.stringify(data).includes('<') || typeof data.altin !== 'number') throw 0;
-    adopt(merge(data, all()));
+    adopt(merge(saneAll(data), all()));
     setTimeout(() => say('Altınların ve ilerlemen taşındı'), 800);
   } catch { setTimeout(() => say('Taşıma bağlantısı okunamadı'), 800); }
   history.replaceState(null, '', location.pathname);
