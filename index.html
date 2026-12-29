@@ -156,7 +156,7 @@ header{flex-wrap:wrap}header h2{font-size:19px}
 .duo b{display:block;font-size:18px;line-height:1.2}.duo small{font-size:14px}
 @media(max-width:400px){.duo button{gap:8px;padding:10px}.duo .art{width:42px;height:42px}}
 .area{container-type:size;position:relative;display:grid;place-items:center}
-#board{--s:min(68px,calc((100cqw - 8px - (var(--b) - 1)*14px - var(--b)*(var(--n) - 1)*var(--gap))/(var(--b)*var(--n))),calc((100cqh - 16px - var(--r)*var(--gap))/var(--r)));--gap:6px;display:flex;gap:14px}
+#board{--s:min(68px,calc((var(--aw,100cqw) - 8px - (var(--b) - 1)*14px - var(--b)*(var(--n) - 1)*var(--gap))/(var(--b)*var(--n))),calc((var(--ah,100cqh) - 16px - var(--r)*var(--gap))/var(--r)));--gap:6px;display:flex;gap:14px}
 #board.two{--gap:4px}
 .grid{display:grid;gap:var(--gap)}.grid .rest{opacity:.35}
 .row{display:grid;grid-template-columns:repeat(var(--n),var(--s));gap:var(--gap)}
@@ -419,6 +419,38 @@ dialog h3,.tab h3{margin:6px 0 0;font-size:19px}
 .goods small{display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;font-size:15px;font-weight:700;padding:4px 6px 8px;margin-top:auto}
 .goods .ask small{background:var(--red);color:#fff;padding:6px}
 @media(max-width:520px){.goods{gap:8px}.goods .pic{height:92px}.goods b{font-size:14px}.goods small{font-size:13px;line-height:1.2}}
+/* Çengel bulmaca: ilk sıra ve sütun ipucu kareleridir, dar tutulur ki harf kareleri büyük olsun */
+#board.cen{--gap:2px;--s:min(66px,calc((var(--aw,100cqw) - 6px - 7*var(--gap))/8),calc((var(--ah,100cqh) - 8px - 7*var(--gap))/8));--e:min(calc((var(--aw,100cqw) - 6px - 7*var(--gap))/8),calc(var(--s)*1.25));display:grid;gap:var(--gap);padding:2px;border-radius:7px;background:var(--edge);grid-template-columns:repeat(8,var(--e));grid-template-rows:repeat(8,var(--s))}
+#board.cen .tile{border-radius:3px}
+.cen .tile{width:100%;height:100%;padding:0;font-size:calc(var(--s)*.7);transition:none}
+.cen .tile.w:not(.yes){background-color:#fde9ad;background-color:color-mix(in srgb,var(--near) 38%,#fff);color:#2b1d00}
+.cen .tile.at{outline:3px solid var(--near2);outline-offset:-3px}
+.cen .tile.at:not(.yes){background-color:var(--near);color:var(--nearink)}
+.cen .tile.yes.w{outline:3px solid var(--near);outline-offset:-3px}
+/* İpucu karesi: gazetedeki gibi ipucu karenin içinde küçük yazar, ok yönü gösterir. Okunacak olan alttaki büyük yazıdır */
+.cen .ok1{position:relative;display:grid;grid-auto-rows:1fr;padding:0;border-radius:3px;overflow:hidden;background:var(--soft);color:var(--ink);transition:none}
+.cen .ok1 .y{position:relative;display:grid;align-content:center;justify-items:center;overflow:hidden;padding:0 1px;min-height:0}
+.cen .ok1 .y+.y{border-top:1px solid var(--line)}
+.cen .ok1 em{font:500 calc(var(--s)*.21)/1.13 Rubik,system-ui,sans-serif;letter-spacing:-.02em;text-align:center;max-width:100%;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.cen .ok1 em.o{font-size:calc(var(--s)*.185)}.cen .ok1 em.k{font-size:calc(var(--s)*.16)}.cen .ok1.iki em{font-size:calc(var(--s)*.16);line-height:1.08}.cen .ok1.iki em.k{font-size:calc(var(--s)*.145)}
+.cen .ok1 .sag{padding-right:calc(var(--s)*.18)}.cen .ok1 .asa{padding-bottom:calc(var(--s)*.13)}
+.cen .ok1 svg{position:absolute;width:calc(var(--s)*.2);height:calc(var(--s)*.2);fill:var(--red)}
+.cen .ok1 .sag svg{right:0;top:50%;transform:translateY(-50%)}.cen .ok1 .asa svg{bottom:-1px;left:50%;transform:translateX(-50%)}
+.cen .ok1 .bitti{background:var(--yes);color:var(--yesink)}.cen .ok1 .bitti svg{fill:currentColor}
+.cen .ok1 .sec{background:var(--near);color:var(--nearink)}
+.cen .ok1.bos{background:var(--deep);place-items:center}.cen .ok1.bos svg{position:static;width:70%;height:70%;opacity:.75}
+#ipu{max-width:560px;margin:2px auto 7px;background:var(--white);color:var(--ink);border-radius:14px;padding:4px 10px}
+#ipu p{display:grid;align-content:center;min-height:62px;text-align:center;line-height:1.15;font-size:22px;font-weight:600;text-wrap:balance}
+#ipu p.uzun{font-size:19px}#ipu small{font-size:14px;font-weight:700;opacity:.8}
+#game.cengel #jokers .git{padding:0;justify-content:center;background:var(--white);color:var(--ink)}#game.cengel #jokers button{height:42px}#game.cengel #jokers .art{width:34px;height:34px}
+#game.cengel #keys{padding-top:8px}
+@media(max-width:620px){#game.cengel #keys.big{gap:6px}#game.cengel #keys.big button{height:clamp(38px,6.2vh,54px)}}
+#game.cengel #jokers{grid-template-columns:42px 1fr 1.2fr 42px;gap:6px;max-width:560px}#game.cengel #title small{display:block;font-size:13px;font-weight:500;line-height:1.2;text-align:center}#game.cengel #title{line-height:1.15;text-align:center}
+.modes .genis{grid-column:1/-1}.modes .genis b span{display:inline-block;background:var(--near);color:var(--nearink);border-radius:8px;padding:2px 8px;margin-left:8px;font-size:13px;vertical-align:2px}
+.bulunan{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:14px;line-height:1.25}.bulunan b{display:block;font-size:15px}
+.cenor{display:grid;grid-template-columns:repeat(5,50px);grid-auto-rows:46px;gap:2px;justify-content:center;--s:46px;background:var(--bg);padding:12px;border-radius:14px}
+@media(min-width:621px){.modes .genis{grid-template:auto auto/64px 1fr;gap:0 14px;align-items:center}.modes .genis .art{grid-row:1/3}}
+@media(max-height:700px){#ipu{margin:0 auto 5px;padding:2px 10px}#ipu p{min-height:54px;font-size:20px}#ipu p.uzun{font-size:17px}#game.cengel #jokers button{height:38px}#game.cengel #jokers .art{width:30px;height:30px}#game.cengel #keys{padding-top:6px}#game.cengel #keys,#game.cengel #keys.big{gap:5px}}
 </style>
 </head>
 <body>
@@ -443,7 +475,7 @@ dialog h3,.tab h3{margin:6px 0 0;font-size:19px}
       <div class="sizes" id="sizes"></div>
       <h2>Oyun modları</h2>
       <div class="modes">
-        <button id="m-daily"></button><button id="climb"></button><button id="m-mean"></button><button id="m-duo"></button><button id="m-timed"></button><button id="m-topic"></button><button id="m-friend"></button><button id="m-quiz"></button>
+        <button id="m-cengel" class="genis" hidden></button><button id="m-daily"></button><button id="climb"></button><button id="m-mean"></button><button id="m-duo"></button><button id="m-timed"></button><button id="m-topic"></button><button id="m-friend"></button><button id="m-quiz"></button>
       </div>
     </div>
     <div class="tab" id="t-quest" hidden>
@@ -477,6 +509,7 @@ dialog h3,.tab h3{margin:6px 0 0;font-size:19px}
   <div class="area"><div id="board"></div></div>
   <div>
     <button id="swap" hidden></button>
+    <div id="ipu" hidden></div>
     <div id="jokers"></div>
     <div id="keys"></div>
     <div id="after" hidden><div class="acts"><button class="go" id="next">Yeni kelime</button><button id="show">Sonucu göster</button></div></div>
@@ -792,6 +825,73 @@ const metinGovde = (k, once = []) => {
 
 </script>
 <script>
+/* Çengel bulmacalar: [başladığı kare, yön (0 sağa, 1 aşağı), kelime, ipucu]. Izgara 8 x 8. Üreten: kelime-oyunu-cengel/uret.cjs ve sec.cjs.
+   Sırayı değiştirme, yenilerini sona ekle: oyuncunun kaydı sıra numarasıyla tutulur. */
+const CENGEL = [
+[[9,0,"ARI","Bal yapan kanatlı böcek"],[13,0,"KOÇ","Damızlık erkek koyun"],[17,0,"MESAİ","Çalışma süresi"],[25,0,"ANI","Geçmişten akılda kalan olay"],[29,0,"ŞAK","El çırpma ya da tokat sesi"],[36,0,"LİSE","Ortaokuldan sonraki okul"],[41,0,"GİZ","Saklanan şey, sır"],[45,0,"SAL","Kütüklerden yapılan düz deniz aracı"],[49,0,"ADA","Dört yanı suyla çevrili kara parçası"],[53,0,"EBE","Doğum yaptıran sağlık görevlisi"],[57,0,"METALİK","Demir gibi parlak renk"],[9,1,"AMALGAM","Gri diş dolgusu"],[10,1,"RENCİDE","\"... etmek\": onurunu kırmak"],[11,1,"ISI","Sıcaklığı değiştiren enerji"],[43,1,"ZAT","Saygı duyulan kişi"],[13,1,"KİŞİSEL","Yalnız birini ilgilendiren, özel"],[30,1,"ASABİ","Çabuk kızan"],[15,1,"ÇÖKELEK","Yağsız, ufalanan peynir"]],
+[[9,0,"KANARYA","Sarı tüylü, güzel öten kuş"],[17,0,"ATEŞKES","Çatışmaya ara verme"],[26,0,"AZI","Öğütmeye yarayan arka diş"],[33,0,"SEL","Şiddetli yağmurla taşan su"],[41,0,"PRENSİP","İlke"],[52,0,"ELLİ","Beş kere on"],[60,0,"MAİL","İnternetle gönderilen mektup"],[33,1,"SPOR","Bedeni geliştiren hareketler"],[10,1,"ATAERKİ","Babanın egemen olduğu düzen"],[11,1,"NEZLE","Burun akıntılı hafif hastalık"],[12,1,"AŞI","Hastalıktan koruyan iğne"],[44,1,"NEM","Havadaki su buharı"],[37,1,"ASLA","Hiçbir zaman"],[14,1,"YETKİLİ","Karar verme hakkı olan"],[15,1,"ASA","Törenlerde taşınan süslü değnek"],[47,1,"PİL","Kimyasal enerjiyi elektriğe çeviren araç"]],
+[[9,0,"FEDERAL","Eyaletler birliğine ait"],[18,0,"MORAL","İç gücü, ruh durumu"],[25,0,"MİSK","Güzel kokulu madde"],[33,0,"ART","Bir şeyin arkası, gerisi"],[43,0,"AKİDE","Renkli sert şeker; inanç"],[49,0,"KİNETİK","\"... enerji\": harekete bağlı"],[57,0,"ELEMENT","Aynı cins atomlardan oluşan madde"],[25,1,"MASKE","Yüzü örten şey"],[10,1,"EMİR","Yapılması istenen kesin buyruk"],[11,1,"DOSTANE","Arkadaşça"],[12,1,"ERK","Bir işi yaptırma gücü, iktidar"],[44,1,"KEM","Kötü, uğursuz (göz, söz)"],[37,1,"SİTE","Güvenlikli konut grubu; internet adresi"],[14,1,"ALT","Bir şeyin aşağıda kalan bölümü"],[46,1,"DİN","Tanrı'ya inanış ve tapınma düzeni"],[31,1,"EFEKT","Filmde ses ya da görüntü etkisi"]],
+[[9,0,"MEDRESE","Osmanlı'da okul"],[17,0,"ANORMAL","Alışılmışın dışında"],[25,0,"DEK","Kadar: \"sabaha ...\""],[36,0,"İRİ","Büyük, kocaman"],[44,0,"PİDE","Kıymalı ya da peynirli uzun hamur işi"],[49,0,"YİYECEK","Gıda"],[60,0,"KANO","Tek kürekle ilerletilen küçük kayık"],[9,1,"MADALYA","Dereceye girene takılan ödül"],[10,1,"ENERJİK","Hareketli, güçlü"],[11,1,"DOK","Gemilerin onarıldığı havuz"],[36,1,"İPEK","Kozadan elde edilen parlak lif"],[37,1,"RİCA","Nazikçe isteme"],[14,1,"SAHİDEN","Gerçekten"],[15,1,"ELA","Sarıya çalan kahverengi göz rengi"],[47,1,"EKO","Sesin çarpıp geri dönmesi, yankı"]],
+[[9,0,"GEÇİNİM","Yaşamak için para kazanma"],[19,0,"EZELİ","Başlangıcı olmayan, çok eski"],[25,0,"DİK","Yatık olmayan, sarp"],[33,0,"ELİT","Seçkin"],[41,0,"REKABET","Üstün gelme yarışı"],[52,0,"BANİ","Yapıyı yaptıran kişi"],[57,0,"KİŞİLİK","Karakter, şahsiyet"],[9,1,"GİDEREK","Yavaş yavaş, gittikçe"],[26,1,"İLERİ","Ön taraf"],[11,1,"ÇEKİK","Dış uçları yukarı uzanan göz biçimi"],[36,1,"TABİ","Bir başkasına bağlı olan"],[13,1,"NET","Açık seçik; kesintisiz"],[45,1,"BAL","Arıların yaptığı tatlı besin"],[38,1,"YENİ","Kullanılmamış, eskimemiş"],[15,1,"MİL","Uzunluk ölçüsü; ince metal çubuk"],[47,1,"TİK","İstemsiz kas seğirmesi"]],
+[[9,0,"VESVESE","Kötü kuruntu"],[17,0,"AĞIRLIK","Tartıda ölçülen değer"],[25,0,"HER","Tek tek hepsi"],[36,0,"TEST","Seçmeli sorulardan oluşan sınav"],[44,0,"ASIR","Yüz yıllık süre"],[49,0,"TURNİKE","Metro girişindeki geçiş kapısı"],[58,0,"AŞINIM","Kayaların su ve rüzgarla yıpranması"],[9,1,"VAHŞET","Korkunç acımasızlık"],[10,1,"EĞE","Metal düzeltmeye yarayan tırtıklı alet"],[42,1,"DUA","Tanrı'ya yalvarma, yakarış"],[11,1,"SIR","Gizli tutulan şey"],[36,1,"TANI","Hastalığı belirleme, teşhis"],[37,1,"ESİN","Sanatçıya gelen yaratıcı duygu"],[14,1,"SIMSIKI","Hiç gevşek olmayan"],[15,1,"EKSTREM","Aşırı, \"... spor\""]],
+[[12,0,"UFAK","Küçük"],[17,0,"OTORİTE","Yetke, söz geçirme gücü"],[25,0,"DÜŞ","Uykuda görülen şey, rüya"],[29,0,"TAM","Eksiksiz, bütün"],[41,0,"MÜŞTERİ","Alışveriş yapan kişi"],[51,0,"AKSAK","Hafifçe topallayan"],[59,0,"NİSPİ","Göreceli"],[9,1,"KODAMAN","İleri gelen, zengin ve güçlü kişi"],[10,1,"ÖTÜRÜ","Dolayı"],[43,1,"ŞAN","Ün, şöhret; ses eğitimi"],[36,1,"ETKİ","Bir şeyin üzerinde yarattığı sonuç"],[13,1,"FİTNESS","Salonda yapılan vücut çalışması"],[14,1,"ATA","Soyun eski büyükleri, cet"],[46,1,"RAP","Ritimli, hızlı söylenen müzik"],[15,1,"KEM","Kötü, uğursuz (göz, söz)"],[47,1,"İKİ","Birden sonra gelen sayı"]],
+[[12,0,"ADAY","Bir göreve seçilmek isteyen kişi"],[20,0,"CİLA","Mobilya ya da ayakkabıyı parlatan madde"],[25,0,"RAMAZAN","Oruç tutulan ay"],[33,0,"AYAR","Bir aygıtı doğru çalışır duruma getirme"],[41,0,"BAS","Kalın erkek sesi"],[45,0,"SAL","Kütüklerden yapılan düz deniz aracı"],[49,0,"ASA","Törenlerde taşınan süslü değnek"],[53,0,"ORG","Çok tuşlu, borulu büyük çalgı"],[58,0,"ALINTI","Başka eserden aktarılan parça"],[9,1,"AKRABA","Kan ya da evlilik bağı olan kişi"],[10,1,"ANAYASA","Devletin temel yasası"],[27,1,"MASAL","\"Bir varmış bir yokmuş\" diye başlayan öykü"],[12,1,"ACAR","Atılgan, becerikli"],[13,1,"DİZ","Bacağın bükülen eklem yeri"],[45,1,"SON","Bitiş, nihayet"],[14,1,"ALAKART","Menüden seçerek yeme"],[15,1,"YANILGI","Yanlış düşünme"]],
+[[9,0,"DALGALI","Ne düz ne kıvırcık saç"],[21,0,"CEP","Giysideki küçük kese"],[25,0,"YANKI","Sesin çarpıp geri dönmesi"],[33,0,"ARSA","Üzerine yapı yapılacak toprak parçası"],[44,0,"MAİL","İnternetle gönderilen mektup"],[49,0,"ANLAŞMA","Uzlaşma, sözleşme"],[57,0,"KAN","Damarlarda dolaşan kırmızı sıvı"],[61,0,"KEK","Un, yumurta ve şekerle yapılan çörek"],[9,1,"DAYANAK","Güvenilen destek"],[26,1,"ARENA","Boğa güreşi yapılan alan"],[11,1,"LENS","Göze takılan ince mercek"],[28,1,"KAMA","İki yanı keskin bıçak; yarığa çakılan takoz"],[13,1,"ACI","Biber gibi yakıcı tat; üzüntü"],[45,1,"AŞK","Güçlü sevgi ve tutku"],[38,1,"LİME","\"... ...\": parça parça"],[15,1,"IPISLAK","Sırılsıklam"]],
+[[9,0,"OTUZ","Üç kere on"],[17,0,"BOL","Çok miktarda; dar olmayan"],[21,0,"DÜN","Bugünden önceki gün"],[28,0,"PİST","Uçakların kalktığı ya da koşulan yol"],[34,0,"BANKA","Para işlemleri yapılan kurum"],[41,0,"HAD","Sınır, derece"],[45,0,"KAP","İçine bir şey konan nesne"],[49,0,"ALELADE","Sıradan"],[57,0,"PATATES","Toprak altında yetişen nişastalı yumru"],[9,1,"OBA","Göçebelerin çadır kurduğu yer"],[41,1,"HAP","Yutulan küçük ilaç"],[10,1,"TOMBALA","Torbadan numara çekilen oyun"],[35,1,"ADET","Tane; gelenek"],[21,1,"DİKKAT","Zihni bir noktada toplama"],[14,1,"MÜSAADE","İzin"],[15,1,"ANT","Yemin, kesin söz"],[47,1,"PES","Yenilgiyi kabul etme sözü"]],
+[[9,0,"GAYRET","Çaba"],[21,0,"DUŞ","Fıskiyeyle yıkanma"],[25,0,"VESAİRE","Ve başkaları"],[41,0,"SACAYAK","Üç bacaklı ocak demiri"],[49,0,"ADA","Dört yanı suyla çevrili kara parçası"],[53,0,"OYA","İplikle işlenen ince kenar süsü"],[57,0,"TEMİNAT","Güvence"],[25,1,"VASAT","Orta düzey"],[10,1,"ALELADE","Sıradan"],[11,1,"YAS","Ölüm sonrası tutulan matem"],[43,1,"CAM","Saydam ve kırılgan madde"],[28,1,"AĞA","Köyde geniş toprakları olan kişi"],[13,1,"EDİSYON","Kitabın basımı"],[14,1,"TUR","Gezi; bir kez dönüş"],[46,1,"AYA","Avuç içi"],[23,1,"ŞEFKAT","Sevgiyle koruma duygusu"]],
+[[12,0,"AKİK","Yüzük taşı olarak kullanılan renkli taş"],[17,0,"KATSAYI","3x'teki 3"],[25,0,"İNSAF","Acıma, merhamet"],[36,0,"BAZ","Asitle tuz oluşturan madde; temel"],[44,0,"İDEA","Düşünce, fikir"],[49,0,"ARP","Parmakla çalınan büyük telli çalgı"],[53,0,"AKS","Tekerlekleri birbirine bağlayan mil"],[57,0,"NAKARAT","Şarkının yinelenen bölümü"],[9,1,"EKİPMAN","Gerekli araç gereç"],[10,1,"MANZARA","Uzaktan görülen güzel görünüm"],[12,1,"ASABİ","Çabuk kızan"],[13,1,"KAFADAR","Aynı görüşte, iyi anlaşan arkadaş"],[38,1,"ZEKA","Anlama ve çözme yeteneği"],[15,1,"KIL","Deri üzerindeki ipliksi uzantı"],[47,1,"AST","Rütbece daha aşağıda olan"]],
+[[9,0,"ŞİKAYET","Hoşnutsuzluğu bildirme"],[17,0,"ALAKART","Menüden seçerek yeme"],[25,0,"HİS","Duygu, sezgi"],[34,0,"ŞİKE","Maçın sonucunu parayla önceden ayarlama"],[41,0,"AKSİLİK","İşlerin ters gitmesi"],[52,0,"LİME","\"... ...\": parça parça"],[57,0,"İNÇ","2,54 santimetrelik uzunluk ölçüsü"],[61,0,"FAY","Yer kabuğundaki kırık"],[9,1,"ŞAH","İran hükümdarı; satrançta en önemli taş"],[41,1,"ASİ","Başkaldıran, söz dinlemeyen"],[10,1,"İLİŞKİN","İlgili, dair"],[11,1,"KASİS","Yoldaki yavaşlatma tümseği"],[36,1,"KİL","Çömlek yapılan yumuşak toprak"],[37,1,"ELİF","Arap abecesinin ilk harfi"],[14,1,"ERK","Bir işi yaptırma gücü, iktidar"],[46,1,"İMA","Dolaylı anlatma, sezdirme"],[39,1,"OKEY","Taşlarla dört kişi oynanan oyun"]],
+[[9,0,"BOY","Bir şeyin uzunluğu"],[13,0,"MAT","Parlak olmayan; satrançta yenilgi"],[17,0,"ALABORA","\"... olmak\": teknenin devrilmesi"],[26,0,"AZAR","Sert sözlerle paylama"],[33,0,"AĞIZ","Yemek yenen ve konuşulan organ"],[41,0,"SALINIM","Sarkacın gidip gelmesi"],[49,0,"ANI","Geçmişten akılda kalan olay"],[53,0,"ANA","Çocuğu olan kadın, anne; temel"],[59,0,"MİLAT","Hz. İsa'nın doğumu; başlangıç noktası"],[33,1,"ASAP","Sinirler"],[10,1,"OLAĞAN","Her zamanki gibi"],[11,1,"YAZILIM","Bilgisayar programları"],[20,1,"BAZI","Kimi, birtakım"],[13,1,"MOR","Kırmızıyla mavinin karışımı renk"],[45,1,"NAL","Atın ayağına çakılan demir"],[38,1,"GINA","Bıkkınlık"],[15,1,"TALİMAT","Yönerge"]],
+[[9,0,"NİHAYET","En sonunda"],[20,0,"YAKA","Giysinin boynu çevreleyen bölümü"],[28,0,"İYON","Elektrik yüklü atom"],[41,0,"HEM","Üstelik, ayrıca"],[45,0,"AYI","Kalın kürklü, iri yabanıl hayvan"],[51,0,"İHRAÇ","Dışarıya satma; üyelikten çıkarma"],[57,0,"TOSBAĞA","Kaplumbağa"],[9,1,"NASİHAT","Öğüt"],[10,1,"İLAVE","Ek"],[43,1,"MİS","Çok güzel koku"],[12,1,"AYİN","Dinsel tören"],[13,1,"YAYGARA","Gereksiz bağırıp çağırma"],[14,1,"EKO","Sesin çarpıp geri dönmesi, yankı"],[46,1,"YAĞ","Besinlerde bulunan kaygan madde"],[15,1,"TANRIÇA","Afrodit gibi kadın ilah"]],
+[[9,0,"KELEBEK","Renkli kanatlı, narin böcek"],[20,0,"DADI","Çocuğa bakan kadın"],[25,0,"RADİKAL","Köklü, kesin"],[34,0,"RAST","\"... gelmek\": beklemeden karşılaşmak"],[44,0,"YEDİ","Altıdan sonra gelen sayı"],[51,0,"GORİL","En iri maymun"],[57,0,"TURNİKE","Metro girişindeki geçiş kapısı"],[9,1,"KUR","Yabancı paranın değeri"],[41,1,"YAT","Özel gezinti gemisi"],[10,1,"EŞARP","Başa ya da boyuna sarılan ipek örtü"],[12,1,"EDİSYON","Kitabın basımı"],[13,1,"BAKTERİ","Tek hücreli mikroskobik canlı"],[14,1,"EDA","Davranış ve söyleyişteki hava, tavır"],[46,1,"DİK","Yatık olmayan, sarp"],[15,1,"KIL","Deri üzerindeki ipliksi uzantı"],[47,1,"İLE","Birlikte olmayı bildiren bağlaç"]],
+[[9,0,"İFŞA","Gizli olanı açığa vurma"],[17,0,"HAZ","Hoşa giden duygu, zevk"],[21,0,"GAF","Yersiz, kırıcı söz ya da davranış"],[28,0,"KÜPE","Kulağa takılan süs"],[33,0,"İLE","Birlikte olmayı bildiren bağlaç"],[43,0,"SADIK","Bağlılığı güçlü"],[49,0,"ACELECİ","İşini çabucak yapmak isteyen"],[59,0,"ROMAN","Uzun kurgusal düzyazı"],[9,1,"İHTİYAÇ","Gereksinim"],[10,1,"FAUL","Sporda kural dışı hareket"],[35,1,"ESER","Yapıt; iz"],[44,1,"ALO","Telefonu açınca söylenen söz"],[21,1,"GÜNDEM","Toplantıda konuşulacak konular"],[14,1,"KAPLICA","Şifalı sıcak su tesisi"],[15,1,"EFE","Batı Anadolu köy yiğidi"],[47,1,"KİN","Öç almaya yönelik düşmanlık"]],
+[[9,0,"DÜZMECE","Uydurma, sahte"],[17,0,"EGZOTİK","Uzak ülkelere özgü"],[33,0,"ASİSTAN","Yardımcı"],[41,0,"NAM","Ün, şöhret"],[45,0,"ALO","Telefonu açınca söylenen söz"],[49,0,"SAZ","Uzun saplı, telli halk çalgısı"],[53,0,"KİM","Hangi kişi"],[58,0,"TATAMİ","Judo minderi"],[9,1,"DEFANS","Futbolda savunma"],[34,1,"SAAT","Zamanı gösteren araç"],[35,1,"İMZA","Kişinin kendine özgü ad yazımı"],[12,1,"MORS","Uzun dişli deniz hayvanı; nokta çizgi alfabesi"],[37,1,"TAKA","Karadeniz'e özgü yelkenli tekne"],[38,1,"ALİM","Çok bilgili kişi"],[15,1,"EKONOMİ","Üretim ve tüketim etkinlikleri"]],
+[[13,0,"JET","Tepkili uçak"],[17,0,"NAL","Atın ayağına çakılan demir"],[25,0,"ARMONİK","Uyumlu; ağız mızıkası"],[33,0,"MUAF","Bir zorunluluğun dışında tutulan"],[44,0,"SUMO","Japon güreşi"],[51,0,"FELEK","Talih, kader; gök"],[57,0,"TANTUNİ","Mersin'in sac üstünde ince et dürümü"],[17,1,"NAMERT","Mert olmayan, alçak"],[10,1,"MARUL","Uzun yapraklı salata sebzesi"],[11,1,"ELMA","Kırmızı, yeşil ya da sarı meyve"],[28,1,"OFSET","Kauçuk silindirle baskı tekniği"],[13,1,"JÖN","Filmin genç erkek başrol oyuncusu"],[45,1,"ULU","Çok büyük, yüce"],[14,1,"EĞİTMEN","Kursta ders veren kişi"],[31,1,"KROKİ","Elle çizilmiş basit plan"]],
+[[9,0,"HAS","Özgü; katışıksız"],[13,0,"ODA","Evin bölmelerinden her biri"],[17,0,"ALERJEN","Polen gibi hapşırtan madde"],[25,0,"TAN","Güneş doğmadan önceki alaca aydınlık"],[29,0,"EKO","Sesin çarpıp geri dönmesi, yankı"],[44,0,"FİLM","Sinemada gösterilen yapım"],[51,0,"BALTA","Ağaç kesmeye yarayan saplı araç"],[57,0,"ŞNORKEL","Yüzü sudayken nefes alınan boru"],[9,1,"HAT","Çizgi; ulaşım yolu; güzel yazı"],[41,1,"BOŞ","İçinde bir şey bulunmayan"],[10,1,"ALARM","Tehlikeyi bildiren işaret"],[11,1,"SENE","On iki ay"],[44,1,"FAR","Taşıtın ön ışığı; göz boyası"],[13,1,"OJE","Tırnaklara sürülen boya"],[45,1,"İLK","Hepsinden önce gelen"],[14,1,"DEKOLTE","Yakası açık elbise"],[15,1,"ANORMAL","Alışılmışın dışında"]],
+[[10,0,"PEŞKEŞ","\"... çekmek\": haksızca vermek"],[20,0,"SELA","Minarede cuma ya da ölüm için okunan dua"],[25,0,"BEŞ","Dörtten sonra gelen sayı"],[29,0,"KEP","Önü siperli başlık"],[33,0,"ASİL","Soylu"],[43,0,"LİDER","Topluluğun önderi"],[49,0,"EĞE","Metal düzeltmeye yarayan tırtıklı alet"],[53,0,"ANT","Yemin, kesin söz"],[57,0,"TIPIRTI","Hafif ayak sesi"],[17,1,"İBARET","\"Bundan ...\": oluşan"],[10,1,"PRES","Sıkıştırıp biçim veren makine"],[27,1,"ŞİLEP","Yük gemisi"],[13,1,"KEK","Un, yumurta ve şekerle yapılan çörek"],[45,1,"DAR","Genişliği az olan"],[14,1,"ELEMENT","Aynı cins atomlardan oluşan madde"],[15,1,"ŞAPIRTI","Ağız ya da su sesi"]],
+[[9,0,"SODA","Gazlı maden suyu"],[17,0,"ANEKDOT","Kısa, ilginç olay"],[25,0,"TAVSİYE","Öneri, öğüt"],[43,0,"SAKAL","Yanak ve çenedeki kıl"],[51,0,"ARAZİ","Geniş toprak parçası"],[57,0,"KALITIM","Göz renginin aileden geçmesi"],[9,1,"SATILIK","Alıcı bekleyen mal"],[10,1,"ONAY","Uygun bulma"],[11,1,"DEV","Masallardaki çok iri yaratık"],[43,1,"SAL","Kütüklerden yapılan düz deniz aracı"],[12,1,"AKS","Tekerlekleri birbirine bağlayan mil"],[44,1,"ARI","Bal yapan kanatlı böcek"],[21,1,"DİKKAT","Zihni bir noktada toplama"],[14,1,"TOY","Genç ve deneyimsiz"],[46,1,"AZI","Öğütmeye yarayan arka diş"],[23,1,"TESLİM","Bir şeyi sahibine verme"]],
+[[11,0,"DİZGİ","Kitap harflerini sıralama işi"],[17,0,"AYOL","Kadınların konuşurken kullandığı seslenme"],[27,0,"STANT","Fuarda tanıtım tezgahı"],[33,0,"TİTİZ","Çok özenli"],[44,0,"FAKS","Telefon hattıyla belge gönderen araç"],[49,0,"TAMAMEN","Bütünüyle"],[58,0,"PATİKA","Ormanda yürünen dar yol"],[9,1,"HATTAT","Güzel yazı sanatçısı"],[34,1,"İCAP","Gerek, gereklilik"],[11,1,"DOST","Güvenilen yakın arkadaş"],[12,1,"İLTİFAT","Övücü, güzel söz"],[29,1,"AZAMİ","En çok, en büyük"],[14,1,"GÜN","Yirmi dört saatlik süre"],[46,1,"KEK","Un, yumurta ve şekerle yapılan çörek"],[15,1,"İSTİSNA","Kural dışı olan"]],
+[[9,0,"İHTİYAR","Yaşlı"],[17,0,"BİLMECE","Bir şeyi çağrıştırıp buldurma oyunu"],[33,0,"GEÇ","Alışılan zamandan sonra"],[43,0,"İÇERİ","Dışarının karşıtı"],[49,0,"AHTAPOT","Sekiz kollu deniz canlısı"],[57,0,"MUAMELE","Davranış biçimi; işlem"],[33,1,"GRAM","Kilonun binde biri"],[10,1,"HİBE","Karşılıksız verme"],[35,1,"ÇİTA","En hızlı koşan kedigil"],[12,1,"İMA","Dolaylı anlatma, sezdirme"],[44,1,"ÇAM","İğne yapraklı, kozalaklı ağaç"],[37,1,"TEPE","Dağdan alçak yükselti"],[14,1,"ACI","Biber gibi yakıcı tat; üzüntü"],[46,1,"ROL","Oyuncunun canlandırdığı kişilik"],[15,1,"REALİTE","Gerçeklik"]],
+[[12,0,"EZİK","Bastırılıp yassılmış; kendine güvensiz"],[17,0,"RUJ","Dudak boyası"],[25,0,"İHTİRAS","Aşırı istek, hırs"],[41,0,"TÜKETİM","Kullanıp bitirme"],[49,0,"OYA","İplikle işlenen ince kenar süsü"],[53,0,"ODA","Evin bölmelerinden her biri"],[57,0,"NEZAKET","Kibarlık"],[9,1,"KRİPTON","Atom numarası 36 olan gaz"],[10,1,"RUH","Canlılığı sağladığına inanılan öz"],[42,1,"ÜYE","Bir topluluğa kayıtlı kişi"],[43,1,"KAZ","Ördekten iri, uzun boyunlu kuş"],[28,1,"İDE","Düşünce, fikir"],[13,1,"ZOR","Güçlükle yapılan"],[45,1,"TOK","Karnı doymuş, aç olmayan"],[30,1,"ABİDE","Anıt"],[15,1,"KÜS","Dargın, konuşmayan"],[47,1,"MAT","Parlak olmayan; satrançta yenilgi"]],
+[[9,0,"HIZ","Çabukluk, sürat"],[13,0,"ÇOK","Sayıca ya da miktarca fazla"],[17,0,"ALAMET","Belirti, iz"],[25,0,"KIR","Şehir dışındaki açık, yeşil alan"],[29,0,"KOD","Bilgiyi gizleyen ya da kısaltan işaretler"],[41,0,"KARAVAN","Yatılabilen tekerlekli ev"],[51,0,"ALARM","Tehlikeyi bildiren işaret"],[59,0,"PARKE","Ahşap yer döşemesi"],[9,1,"HAKİKAT","Gerçek"],[10,1,"ILICA","Sıcak yer altı suyuyla yıkanılan yer"],[11,1,"ZAR","Oyunda atılan noktalı küp"],[43,1,"RAP","Ritimli, hızlı söylenen müzik"],[36,1,"HALA","Babanın kız kardeşi"],[13,1,"ÇEK","Bankadan para ödeten imzalı kâğıt"],[45,1,"VAR","Bulunan, yok olmayan"],[14,1,"OTOPARK","Araç bırakılan yer"],[31,1,"DÖNME","Kendi çevresinde hareket etme"]],
+[[9,0,"BANLİYÖ","Kentin dış mahallesi, \"... treni\""],[21,0,"GÖZ","Görme organı"],[25,0,"YAMA","Yırtığa dikilen kumaş parçası"],[33,0,"ARENA","Boğa güreşi yapılan alan"],[42,0,"AZICIK","Çok az"],[49,0,"OBA","Göçebelerin çadır kurduğu yer"],[53,0,"ASİ","Başkaldıran, söz dinlemeyen"],[57,0,"YATIRIM","Kazanç için para koyma"],[9,1,"BOYA","Renk veren madde"],[26,1,"ARABA","Tekerlekli kara taşıtı"],[27,1,"MEZAT","Açık artırma"],[28,1,"ANI","Geçmişten akılda kalan olay"],[37,1,"ACAR","Atılgan, becerikli"],[14,1,"YÖN","Bakılan ya da gidilen taraf"],[46,1,"ISI","Sıcaklığı değiştiren enerji"],[15,1,"ÖZÇEKİM","Selfi"]],
+[[10,0,"KAT","Binada iki döşeme arası"],[17,0,"FAL","Gelecek üzerine tahmin yürütme"],[21,0,"ÖLÜ","Yaşamı sona ermiş"],[25,0,"İNÇ","2,54 santimetrelik uzunluk ölçüsü"],[29,0,"PEŞ","Arka, art taraf"],[33,0,"STATÜ","Toplumsal konum"],[41,0,"TİK","İstemsiz kas seğirmesi"],[45,0,"CİN","Masallarda lambadan çıkan yaratık"],[52,0,"SÜRÜ","Bir arada yaşayan hayvanlar"],[59,0,"FİKİR","Düşünce"],[17,1,"FİSTAN","Kadın elbisesi"],[10,1,"KANTİN","Okulda tost satılan yer"],[11,1,"ALÇAK","Yüksek olmayan"],[21,1,"ÖPÜCÜK","Dudakla dokunarak sevme"],[14,1,"İLE","Birlikte olmayı bildiren bağlaç"],[46,1,"İRİ","Büyük, kocaman"],[15,1,"DÜŞÜNÜR","Filozof"]],
+[[9,0,"ATASÖZÜ","Damlaya damlaya göl olur gibi söz"],[17,0,"FERACE","Kadınların bol üstlüğü"],[28,0,"LÜLE","Kıvrılmış saç tutamı"],[33,0,"ARTI","Toplama işareti"],[41,0,"DÜZ","Eğrisi, girintisi olmayan"],[45,0,"TEL","İnce metal iplik"],[52,0,"MOLA","Yolculukta verilen kısa ara"],[57,0,"MEZİYET","Üstün özellik"],[33,1,"ADIM","Yürürken atılan her basış"],[10,1,"TECRÜBE","Deneyim"],[12,1,"SALI","Pazartesiden sonraki gün"],[13,1,"ÖCÜ","Çocukları korkutan hayali yaratık"],[45,1,"TOY","Genç ve deneyimsiz"],[14,1,"ZELZELE","Deprem"],[31,1,"EVLAT","Kişinin oğlu ya da kızı"]],
+[[9,0,"MÜKAFAT","Ödül"],[19,0,"ÖTEKİ","Diğeri"],[25,0,"HOŞ","Beğenilen, sevimli"],[29,0,"DÜZ","Eğrisi, girintisi olmayan"],[33,0,"ARK","Tarlaya su taşıyan küçük kanal"],[44,0,"AKİK","Yüzük taşı olarak kullanılan renkli taş"],[51,0,"İRADE","Kendi kararını uygulama gücü"],[57,0,"EKSTREM","Aşırı, \"... spor\""],[9,1,"MAHALLE","Şehrin küçük bölümlerinden biri"],[26,1,"ORG","Çok tuşlu, borulu büyük çalgı"],[11,1,"KÖŞK","Bahçe içinde büyük ve süslü ev"],[44,1,"ART","Bir şeyin arkası, gerisi"],[13,1,"FEDAKAR","Kendinden veren"],[14,1,"AKÜ","Araçta elektrik depolayan kutu"],[46,1,"İDE","Düşünce, fikir"],[15,1,"TİZ","İnce ve keskin (ses)"],[47,1,"KEM","Kötü, uğursuz (göz, söz)"]],
+[[12,0,"BAYİ","Gazete, bilet gibi şeyler satan yer"],[20,0,"İYON","Elektrik yüklü atom"],[25,0,"YASSI","Yayvan ve düz"],[33,0,"AYAK","Bacağın yere basan bölümü"],[41,0,"KÜÇÜCÜK","Minicik"],[52,0,"VEDA","Ayrılırken esenlik dileme"],[59,0,"BİTÜM","Asfalt yapılan siyah madde"],[9,1,"RİYAKAR","İkiyüzlü"],[10,1,"ARAYÜZ","Programın kullanıcıya görünen ekranı"],[27,1,"SAÇ","Başı kaplayan kıllar"],[12,1,"BİSKÜVİ","Kuru, tatlı fırın ürünü"],[13,1,"AYI","Kalın kürklü, iri yabanıl hayvan"],[45,1,"CET","Dede, ata"],[38,1,"GÜDÜ","İnsanı davranışa iten güç"],[15,1,"İNTİKAM","Öç"]],
+[[9,0,"KABAHAT","Küçük suç, kusur"],[17,0,"ÜRETİM","Mal yapma işi"],[25,0,"RAZI","Kabul eden, onaylayan"],[41,0,"TÜR","Çeşit, cins"],[45,0,"AKS","Tekerlekleri birbirine bağlayan mil"],[49,0,"ÖZELLİK","Bir şeyi ötekilerden ayıran nitelik"],[59,0,"YAFTA","Yapıştırılan etiket"],[9,1,"KÜRATÖR","Sergiyi hazırlayan"],[10,1,"ARAYÜZ","Programın kullanıcıya görünen ekranı"],[11,1,"BEZ","Pamuk ya da keten dokuma"],[43,1,"REY","Seçimde verilen oy"],[12,1,"ATIM","Nabız ya da kalp vuruşu"],[37,1,"VALF","Akışkanı denetleyen kapak"],[14,1,"AMA","Karşıtlık bildiren bağlaç"],[46,1,"KİT","Kurulmaya hazır parça takımı"],[31,1,"SISKA","Çok zayıf"]],
+[[9,0,"SENARYO","Filmin yazılı metni"],[17,0,"AVANTAJ","Üstünlük sağlayan durum"],[41,0,"TAÇ","Hükümdar başlığı"],[45,0,"AKÜ","Araçta elektrik depolayan kutu"],[49,0,"ANAHTAR","Kilidi açan araç"],[58,0,"ENDİŞE","Kaygı"],[9,1,"SALATA","Çiğ sebzelerden yapılan yiyecek"],[34,1,"HANE","Ev; satranç tahtasında kare"],[11,1,"NAR","İçi kırmızı taneli meyve"],[43,1,"ÇAN","Kilisede çalınan büyük zil"],[12,1,"ANOT","Elektrolizde artı uç"],[37,1,"PATİ","Kedinin ayağı"],[14,1,"YAN","Bir şeyin sağı ya da solu"],[46,1,"KAŞ","Gözün üstündeki kıl çizgisi"],[15,1,"OJE","Tırnaklara sürülen boya"],[47,1,"ÜRE","İdrarda bulunan azotlu madde"]],
+[[12,0,"ANNE","Çocuğu olan kadın"],[17,0,"RUSTİK","Köy havasında dekorasyon"],[25,0,"MATAH","\"Çok ... bir şey\": değerli"],[33,0,"AVOKADO","Yeşil, yağlı, iri çekirdekli meyve"],[41,0,"TİP","Örnek, çeşit"],[45,0,"YEM","Hayvan yiyeceği"],[52,0,"SERİ","Birbirini izleyen dizi; hızlı"],[59,0,"PETEK","Balın içinde durduğu altıgen gözler"],[9,1,"ARMATÖR","Gemi sahibi"],[10,1,"MUAVİN","Otobüste şoförün yardımcısı"],[19,1,"STOP","\"Dur\" anlamında işaret"],[12,1,"ATAK","Spor ya da savaşta hücum"],[13,1,"NİHAYET","En sonunda"],[38,1,"DERE","Küçük akarsu"],[31,1,"KOMİK","Güldüren"]],
+[[11,0,"TESİR","Etki"],[17,0,"ADALE","Kas"],[25,0,"MODELAJ","Çamurla biçim verme"],[34,0,"LİMON","Suyu salataya sıkılan sarı ekşi meyve"],[41,0,"DUL","Eşi ölmüş ya da boşanmış kişi"],[45,0,"FİT","Sağlıklı ve formda olan"],[51,0,"AZAMİ","En çok, en büyük"],[57,0,"ZAT","Saygı duyulan kişi"],[61,0,"NEM","Havadaki su buharı"],[9,1,"HAM","Olgunlaşmamış; işlenmemiş"],[41,1,"DOZ","Bir seferde alınan ilaç miktarı"],[18,1,"DOLU","Boş olmayan; buz taneli yağış"],[11,1,"TADİLAT","Onarım ve değişiklik"],[12,1,"ELEM","Derin üzüntü"],[13,1,"SELOFAN","Çiçek sarılan saydam kağıt"],[30,1,"ANİME","Japon çizgi filmi"],[15,1,"RUJ","Dudak boyası"],[47,1,"TİM","Özel görev için kurulmuş küçük ekip"]],
+[[9,0,"KÖY","Kentten küçük yerleşim yeri"],[13,0,"CET","Dede, ata"],[19,0,"AŞAĞI","Yukarının karşıtı"],[25,0,"NARİN","İnce yapılı"],[37,0,"AMA","Karşıtlık bildiren bağlaç"],[41,0,"REY","Seçimde verilen oy"],[45,0,"VAT","Elektrikte güç birimi"],[49,0,"AĞI","Canlıyı öldürebilen madde, zehir"],[53,0,"AŞI","Hastalıktan koruyan iğne"],[57,0,"TEL","İnce metal iplik"],[61,0,"RAP","Ritimli, hızlı söylenen müzik"],[9,1,"KONTRAT","Sözleşme"],[42,1,"EĞE","Metal düzeltmeye yarayan tırtıklı alet"],[11,1,"YARIYIL","Sömestr"],[13,1,"CANAVAR","Korkunç masal yaratığı"],[38,1,"MAŞA","Kor tutmaya yarayan iki kollu alet"],[15,1,"TIPATIP","Tamamen aynı"]],
+[[9,0,"KOZ","İskambilde üstün kart"],[13,0,"YOK","Bulunmayan, var olmayan"],[17,0,"İTALİK","Yana yatık yazı"],[25,0,"POTA","Basketbolda topun atıldığı çember"],[34,0,"REHİNE","Zorla tutulan kişi"],[41,0,"DİNAMİK","Hareketli, canlı"],[52,0,"NANE","Ferahlatıcı kokulu yeşil ot"],[57,0,"MENAJER","Sanatçı ya da sporcunun işlerini yürüten"],[9,1,"KİP","Fiilin zaman ya da dilek biçimi"],[41,1,"DEM","Çayın kıvamı ve rengi"],[10,1,"OTORİTE","Yetke, söz geçirme gücü"],[11,1,"ZATEN","Doğrusu, esasen"],[20,1,"LAHANA","Kat kat yapraklı kış sebzesi"],[37,1,"İMAJ","Dışarıya verilen görünüm"],[38,1,"NİNE","Büyükanne"],[31,1,"TEKER","Arabanın dönen parçası; birer birer"]],
+[[11,0,"KUVÖZ","Erken doğan bebeğin konduğu ısıtmalı bölme"],[17,0,"APOLET","Subayın omzundaki rütbe işareti"],[25,0,"SİYASET","Devlet yönetme işi, politika"],[41,0,"HAK","Kişiye tanınan yetki, pay"],[45,0,"İLK","Hepsinden önce gelen"],[49,0,"ANAGRAM","Harfleri karıştırıp yeni sözcük yapma"],[57,0,"TOZ","Uçuşan ince toprak zerreleri"],[61,0,"EFE","Batı Anadolu köy yiğidi"],[9,1,"NASİHAT","Öğüt"],[18,1,"PİYANO","Tuşlu, telli büyük çalgı"],[11,1,"KOY","Denizin karaya girdiği küçük girinti"],[43,1,"KAZ","Ördekten iri, uzun boyunlu kuş"],[12,1,"ULAK","Haber götüren kişi"],[13,1,"VESAİRE","Ve başkaları"],[14,1,"ÖTE","Daha uzakta olan yer"],[46,1,"LAF","Söz, lakırtı"],[31,1,"TEKME","Ayakla vuruş"]],
+[[12,0,"SEMA","Gökyüzü; Mevlevilerin dönerek yaptığı ayin"],[17,0,"MANİDAR","Anlamlı"],[28,0,"SALT","Yalnızca; mutlak"],[41,0,"ÇÖKELEK","Yağsız, ufalanan peynir"],[50,0,"SAMİMİ","İçten"],[57,0,"GÜÇ","Kuvvet; kolay olmayan"],[61,0,"GEM","Atın ağzına takılan demir araç"],[9,1,"İMLEÇ","Ekranda yazı yerini gösteren çizgi"],[10,1,"PARDÖSÜ","İnce uzun üstlük"],[43,1,"KAÇ","Sayı sormak için kullanılan söz"],[12,1,"SİSTEM","Uyumlu çalışan parçalar düzeni"],[13,1,"EDA","Davranış ve söyleyişteki hava, tavır"],[45,1,"LİG","Takımların bütün yıl yarıştığı küme"],[14,1,"MALZEME","Bir iş için gereken madde"],[15,1,"ART","Bir şeyin arkası, gerisi"],[47,1,"KİM","Hangi kişi"]],
+[[9,0,"NEGATİF","Olumsuz; eksi"],[17,0,"İLAVE","Ek"],[28,0,"UZUN","Boyu çok olan"],[41,0,"HAN","Eski yolcu konaklama yapısı"],[45,0,"KET","Bir işi durduran engel"],[49,0,"EKONOMİ","Üretim ve tüketim etkinlikleri"],[57,0,"PATADAK","Birdenbire"],[9,1,"NİŞ","Duvar içindeki girinti, oyuk"],[41,1,"HEP","Her zaman"],[34,1,"ŞAKA","Güldürmek için yapılan söz ya da oyun"],[43,1,"NOT","Hatırlamak için yazılan kısa yazı"],[12,1,"AVUÇ","Elin iç yüzü"],[13,1,"TEZ","Savunulan görüş; çabuk"],[45,1,"KOD","Bilgiyi gizleyen ya da kısaltan işaretler"],[30,1,"ULEMA","Osmanlı'da din bilginleri"],[15,1,"FANATİK","Aşırı tutkulu yandaş"]],
+[[9,0,"TÜKETİM","Kullanıp bitirme"],[19,0,"UKALA","Bilmişlik taslayan"],[25,0,"SAĞ","Solun karşıtı; diri"],[29,0,"ŞİŞ","Et dizilen sivri uzun çubuk"],[33,0,"AVUÇ","Elin iç yüzü"],[44,0,"ZEKA","Anlama ve çözme yeteneği"],[49,0,"ÜRE","İdrarda bulunan azotlu madde"],[53,0,"DİP","Bir şeyin en alt bölümü"],[60,0,"MANA","Anlam"],[9,1,"TESADÜF","Rastlantı"],[26,1,"AVARE","İşsiz güçsüz gezen"],[11,1,"KUĞU","Uzun boyunlu, beyaz su kuşu"],[13,1,"TAŞ","Doğada bulunan sert, katı madde"],[45,1,"EDA","Davranış ve söyleyişteki hava, tavır"],[14,1,"İLİŞKİN","İlgili, dair"],[15,1,"MAŞRAPA","Kulplu su içme kabı"]],
+[[9,0,"AMANSIZ","Acımasız, dinmeyen"],[17,0,"GÜM","Patlama ya da çarpma sesi"],[21,0,"EBE","Doğum yaptıran sağlık görevlisi"],[27,0,"BİN","On kere yüz"],[33,0,"ETER","Kolay uçan yanıcı sıvı"],[41,0,"SERAMİK","Pişmiş kilden eşya"],[52,0,"DOLU","Boş olmayan; buz taneli yağış"],[57,0,"FEDERAL","Eyaletler birliğine ait"],[9,1,"AGRESİF","Saldırgan"],[34,1,"TEKE","Erkek keçi"],[11,1,"AMBER","Güzel kokulu, taşlaşmış reçine"],[28,1,"İRADE","Kendi kararını uygulama gücü"],[13,1,"SEN","Konuşulan kişi, ikinci tekil kişi"],[45,1,"MOR","Kırmızıyla mavinin karışımı renk"],[38,1,"CİLA","Mobilya ya da ayakkabıyı parlatan madde"],[39,1,"OKUL","Eğitim verilen yer"]],
+[[12,0,"FOLK","Halk müziği türü"],[17,0,"LOKANTA","Para karşılığı yemek yenen yer"],[25,0,"OFANS","Sporda saldırı"],[42,0,"TESPİT","Belirleme"],[49,0,"TIP","Hekimlik bilimi"],[53,0,"OVA","Çevresine göre alçak, geniş düzlük"],[57,0,"PRESTİJ","Saygınlık"],[17,1,"LOT","Borsada işlem birimi"],[10,1,"KOF","İçi boş, dışı sağlam görünen"],[42,1,"TIR","Çok uzun yük kamyonu"],[19,1,"KANEPE","Birkaç kişilik koltuk"],[12,1,"FANUS","Lambanın camı; balık konan cam küre"],[13,1,"ONS","Altın tartmada kullanılan ağırlık birimi"],[45,1,"POT","Farkında olmadan söylenen yersiz söz"],[38,1,"ÇİVİ","Çekiçle çakılan sivri metal"],[15,1,"KABOTAJ","1 Temmuz'da kutlanan liman taşıma hakkı"]],
+[[9,0,"MODAEVİ","Giysi tasarlanan yer"],[19,0,"ORTAM","İçinde bulunulan çevre"],[25,0,"TOST","Izgarada kızartılmış peynirli ekmek"],[35,0,"YIL","On iki aylık süre"],[41,0,"DUA","Tanrı'ya yalvarma, yakarış"],[45,0,"OBA","Göçebelerin çadır kurduğu yer"],[52,0,"DRON","Uzaktan yönetilen insansız uçan araç"],[57,0,"RUH","Canlılığı sağladığına inanılan öz"],[61,0,"TAT","Yiyeceğin ağızda bıraktığı duyum"],[9,1,"MATADOR","Arenada boğayla dövüşen"],[42,1,"ULU","Çok büyük, yüce"],[11,1,"DOSYA","Belgelerin konduğu kap"],[12,1,"ARTI","Toplama işareti"],[37,1,"LORT","İngiliz soylusu"],[14,1,"VAR","Bulunan, yok olmayan"],[46,1,"BOA","Avını sıkarak yakalayan iri yılan"],[15,1,"İMPLANT","Çeneye vidalanan diş"]],
+[[9,0,"GAZ","Maddenin uçucu hâli"],[13,0,"ŞOV","Göze hitap eden gösteri"],[17,0,"ANEMON","Kırlarda açan dağ lalesi"],[25,0,"MİKA","Cam gibi ince yapraklara ayrılan mineral"],[34,0,"DİNDAR","Dinine bağlı"],[44,0,"GALA","Filmin davetlilere ilk gösterimi"],[49,0,"ANLATIM","İfade biçimi"],[59,0,"PLAKA","Arabanın önündeki numara levhası"],[9,1,"GAM","Üzüntü, kaygı; notaların sırası"],[41,1,"BAŞ","Vücudun boynun üstündeki bölümü"],[10,1,"ANİDEN","Birdenbire"],[11,1,"ZEKİ","Çabuk anlayan, akıllı"],[20,1,"MANGAL","Kömürle et pişirilen araç"],[37,1,"DATA","Veri"],[14,1,"ONDALIK","Virgüllü sayı"],[31,1,"DRAMA","Sahne oyunu türü"]],
+[[12,0,"FİLM","Sinemada gösterilen yapım"],[17,0,"ERKEN","Beklenenden önce"],[25,0,"SOY","Aynı atadan gelenler"],[29,0,"TİZ","İnce ve keskin (ses)"],[36,0,"FİDE","Yastıktan bahçeye dikilen körpe bitki"],[41,0,"REY","Seçimde verilen oy"],[45,0,"KAR","Donarak beyaz taneler hâlinde yağan su"],[51,0,"İBARE","Birkaç sözden oluşan yazı"],[57,0,"TUVALET","İhtiyaç giderilen yer"],[9,1,"CESARET","Yüreklilik"],[10,1,"PROJE","Tasarlanmış iş"],[43,1,"YİV","Vidanın üzerindeki oluk"],[13,1,"İNTİKAL","Bir yerden başka yere geçme"],[30,1,"İDARE","Yönetim"],[15,1,"MAZERET","Geçerli özür"]],
+[[9,0,"NİSPİ","Göreceli"],[18,0,"FİL","Hortumlu, en iri kara hayvanı"],[25,0,"NAZARAN","Göre, oranla"],[36,0,"KERE","Kez, defa"],[41,0,"TEBEŞİR","Kara tahtaya yazan beyaz çubuk"],[51,0,"İTİNA","Özen"],[57,0,"KOR","İyice yanıp ateş haline gelmiş kömür"],[61,0,"TEL","İnce metal iplik"],[25,1,"NUTUK","Atatürk'ün ünlü yapıtı; söylev"],[10,1,"İFADE","Anlatım"],[11,1,"SİZ","Konuşulan kişiler, ikinci çoğul kişi"],[43,1,"BİR","Sayıların ilki"],[12,1,"PLAKET","Ödül olarak verilen levha"],[29,1,"REŞİT","On sekiz yaşını doldurmuş"],[22,1,"KARİNE","İpucu, belirti"],[15,1,"GENERAL","Ordunun en yüksek rütbelilerinden"]],
+[[9,0,"AKSİ","Ters; huysuz"],[17,0,"SAP","Tutulacak yer; bitkide gövde"],[21,0,"VAR","Bulunan, yok olmayan"],[25,0,"AVOKADO","Yeşil, yağlı, iri çekirdekli meyve"],[33,0,"NUR","Kutsal sayılan ışık, parlaklık"],[37,0,"LAV","Yanardağdan çıkan erimiş kaya"],[44,0,"KİLO","Bin gramlık ağırlık ölçüsü"],[49,0,"ÖGE","Bütünü oluşturan parçalardan her biri"],[53,0,"DEK","Kadar: \"sabaha ...\""],[60,0,"ÇETE","Yasa dışı iş yapan grup"],[9,1,"ASANSÖR","Katlar arasında taşıyan kabin"],[10,1,"KAVURGA","Ateşte patlatılmış buğday"],[11,1,"SPOR","Bedeni geliştiren hareketler"],[21,1,"VALİDE","Anne"],[22,1,"ADALET","Hakkı gözetme, hakka uygunluk"],[15,1,"PROVOKE","\"... etmek\": kışkırtmak"]],
+[[9,0,"DEFORME","Biçimi bozulmuş"],[17,0,"UTANGAÇ","Çabuk sıkılan, çekingen"],[33,0,"GÜL","Dikenli, güzel kokulu çiçek"],[37,0,"HAP","Yutulan küçük ilaç"],[44,0,"KAFE","Kahve içilip oturulan yer"],[50,0,"KRİTİK","Tehlikeli ve belirleyici"],[57,0,"CERRAHİ","Ameliyatla ilgili"],[9,1,"DUYGU","Sevinç, korku gibi içsel yaşantı"],[34,1,"ÜLKE","Sınırları olan devlet toprağı"],[11,1,"FAAL","Çalışır durumda, etkin"],[12,1,"ONS","Altın tartmada kullanılan ağırlık birimi"],[44,1,"KİR","Üstte biriken pislik"],[37,1,"HATA","Yanlış, kusur"],[14,1,"MAMAFİH","Bununla birlikte"],[39,1,"PEKİ","Tamam, olur"]],
+[[9,0,"DUYARLI","Çabuk etkilenen, ilgili"],[17,0,"ALACA","Birkaç rengin karışımı"],[25,0,"KUŞ","Tüylü, kanatlı, yumurtlayan hayvan"],[29,0,"MAÇ","İki taraf arasındaki spor karşılaşması"],[44,0,"İNAT","Düşüncesinden dönmeme, direnme"],[49,0,"LEBLEBİ","Çorum'un kavrulmuş nohutu"],[57,0,"OKUTMAN","Üniversitede dil dersi veren"],[9,1,"DAKTİLO","Tuşlu eski yazı makinesi"],[10,1,"ULU","Çok büyük, yüce"],[42,1,"PEK","Çok, oldukça; sert"],[11,1,"YAŞA","Sevinç ve beğeni bildiren ünlem"],[36,1,"CİLT","Deri; kitabın kaplanmış hâli"],[13,1,"RAM","Bilgisayarın geçici belleği; boyun eğen"],[45,1,"NEM","Havadaki su buharı"],[30,1,"ARABA","Tekerlekli kara taşıtı"],[31,1,"ÇETİN","Zor, güç"]],
+[[9,0,"LAPTOP","Dizüstü bilgisayar"],[20,0,"KREM","Cilde sürülen yumuşak madde"],[25,0,"SUÇ","Yasaya aykırı davranış"],[29,0,"GRİ","Siyahla beyaz arası renk"],[33,0,"ASİT","Turnusolu kırmızıya çeviren madde"],[44,0,"UZAY","Gök cisimlerinin bulunduğu sonsuz boşluk"],[49,0,"SOPRANO","En tiz kadın sesi"],[57,0,"AST","Rütbece daha aşağıda olan"],[61,0,"TEN","İnsan derisi"],[25,1,"SALSA","Hızlı Latin dansı"],[10,1,"AĞUSTOS","Yılın sekizinci ayı"],[36,1,"TUR","Gezi; bir kez dönüş"],[13,1,"ORG","Çok tuşlu, borulu büyük çalgı"],[45,1,"ZAT","Saygı duyulan kişi"],[14,1,"PERVANE","Dönerek itme sağlayan kanatlar"],[23,1,"MİLYON","Bin kere bin"]],
+[[9,0,"KARİZMA","İnsanları etkileyen çekicilik"],[20,0,"MAAŞ","Çalışana her ay ödenen para"],[25,0,"YAYA","Yürüyerek giden kişi"],[33,0,"ABAJUR","Lambanın ışığını yumuşatan başlık"],[41,0,"FAZ","Evre, aşama"],[45,0,"YAT","Özel gezinti gemisi"],[52,0,"KUPA","Kazanana verilen ödül kabı"],[60,0,"SMAÇ","Voleybolda topa sertçe vurma"],[9,1,"KIYAFET","Giysi"],[10,1,"ARABAŞI","Hamurla yenen acılı tavuk çorbası"],[27,1,"YAZ","İlkbahardan sonraki sıcak mevsim"],[12,1,"İMAJ","Dışarıya verilen görünüm"],[37,1,"UYUM","Parçaların birbirine yakışması"],[14,1,"MAŞRAPA","Kulplu su içme kabı"],[15,1,"AŞK","Güçlü sevgi ve tutku"],[47,1,"TAÇ","Hükümdar başlığı"]],
+[[9,0,"BİZ","Konuşanın kendisiyle birlikte olanlar"],[13,0,"ÜYE","Bir topluluğa kayıtlı kişi"],[17,0,"EŞOFMAN","Spor yaparken giyilen takım"],[26,0,"GRİ","Siyahla beyaz arası renk"],[41,0,"ALP","Yiğit, kahraman; eski Türklerde savaşçı"],[45,0,"ARK","Tarlaya su taşıyan küçük kanal"],[51,0,"İMDAT","Yardım çağrısı"],[57,0,"FISKİYE","Havuzda suyu fışkırtan"],[33,1,"TAYF","Işığın renklerine ayrılması"],[10,1,"İŞGAL","Bir ülkeyi zorla ele geçirme"],[11,1,"ZOR","Güçlükle yapılan"],[43,1,"PİS","Kirli, temiz olmayan"],[20,1,"FİŞ","Elektrik bağlantı ucu; alışveriş belgesi"],[37,1,"HADİ","Birini harekete geçirme sözü"],[14,1,"YAŞ","Doğumdan beri geçen yıl sayısı; ıslak"],[46,1,"RAY","Trenin üzerinde gittiği demir çubuk"],[15,1,"ENJEKTE","İğneyle vücuda verme"]],
+[[9,0,"ETÜT","Ön araştırma; ders çalışma saati"],[20,0,"EMİR","Yapılması istenen kesin buyruk"],[25,0,"TOSBAĞA","Kaplumbağa"],[33,0,"ERKEK","Kadının karşı cinsi"],[44,0,"ŞASİ","Aracın üzerine oturduğu iskelet"],[51,0,"PİRİT","Altına benzeyen demir minerali"],[58,0,"HARAMİ","Yol kesen hırsız, \"kırk ...\""],[9,1,"ERTESİ","Bir sonraki gün, hafta ya da yıl"],[10,1,"TEORİ","Kuram"],[12,1,"TEBEŞİR","Kara tahtaya yazan beyaz çubuk"],[21,1,"MAKARA","İpliğin sarıldığı silindir"],[14,1,"ÇİĞ","Pişmemiş"],[46,1,"SİM","Süslemede kullanılan parlak toz"],[15,1,"GRAFİTİ","Duvara spreyle yapılan yazı ve resim"]],
+[[9,0,"DAKTİLO","Tuşlu eski yazı makinesi"],[17,0,"ALO","Telefonu açınca söylenen söz"],[21,0,"TÜR","Çeşit, cins"],[26,0,"ALET","İş yaparken kullanılan araç"],[36,0,"MİKA","Cam gibi ince yapraklara ayrılan mineral"],[41,0,"MAL","Alınıp satılan eşya"],[45,0,"FON","Belli iş için ayrılmış para; arka plan"],[51,0,"İDARE","Yönetim"],[57,0,"KAFAKOL","Güreşte bir oyun"],[33,1,"EMEK","Bir iş için harcanan güç"],[10,1,"ALACA","Birkaç rengin karışımı"],[11,1,"KOL","Omuzdan parmak uçlarına uzanan organ"],[43,1,"LİF","Bitki ya da kumaştaki ince tel"],[13,1,"İTTİFAK","Güç birliği anlaşması"],[38,1,"KORO","Birlikte şarkı söyleyen topluluk"],[15,1,"ORGANEL","Hücre içindeki mitokondri gibi yapı"]],
+[[9,0,"MİDE","Yiyeceklerin sindirildiği organ"],[17,0,"AĞA","Köyde geniş toprakları olan kişi"],[21,0,"ANİ","Birdenbire olan"],[27,0,"HASAR","Zarar, yıkım"],[33,0,"ACABA","Merak ve kuşku bildiren söz"],[44,0,"İLİK","Kemiğin içindeki yumuşak doku; düğme deliği"],[52,0,"YAMA","Yırtığa dikilen kumaş parçası"],[57,0,"HAREKAT","Planlı askeri eylem"],[9,1,"MAMAFİH","Bununla birlikte"],[34,1,"CİLA","Mobilya ya da ayakkabıyı parlatan madde"],[11,1,"DAHA","Karşılaştırmada üstünlük bildirir"],[28,1,"ABİYE","Gece giyilen şık giysi"],[21,1,"ASALAK","Başkasının sırtından geçinen"],[14,1,"ANA","Çocuğu olan kadın, anne; temel"],[46,1,"İMA","Dolaylı anlatma, sezdirme"],[15,1,"KİR","Üstte biriken pislik"],[47,1,"KAT","Binada iki döşeme arası"]],
+[[9,0,"AMANSIZ","Acımasız, dinmeyen"],[17,0,"DOSYA","Belgelerin konduğu kap"],[29,0,"PAY","Bölüşmede düşen bölüm"],[33,0,"SELA","Minarede cuma ya da ölüm için okunan dua"],[41,0,"ELA","Sarıya çalan kahverengi göz rengi"],[45,0,"KİR","Üstte biriken pislik"],[49,0,"NAKLİYE","Eşya taşıma işi"],[60,0,"ALET","İş yaparken kullanılan araç"],[33,1,"SENE","On iki ay"],[10,1,"MODELAJ","Çamurla biçim verme"],[11,1,"ASALAK","Başkasının sırtından geçinen"],[13,1,"SAP","Tutulacak yer; bitkide gövde"],[45,1,"KİL","Çömlek yapılan yumuşak toprak"],[30,1,"ABİYE","Gece giyilen şık giysi"],[15,1,"ZİYARET","Birini görmeye gitme"]],
+[[9,0,"BEKAR","Evli olmayan"],[17,0,"İZAH","Açıklama"],[25,0,"SES","Kulağın duyduğu titreşim"],[29,0,"GAZ","Maddenin uçucu hâli"],[33,0,"KLASİK","Değerini hiç yitirmeyen"],[44,0,"ETİK","Ahlak kurallarının tümü"],[51,0,"PLAKA","Arabanın önündeki numara levhası"],[57,0,"İZMARİT","Yerdeki sigara artığı"],[9,1,"BİSKÜVİ","Kuru, tatlı fırın ürünü"],[10,1,"EZELİ","Başlangıcı olmayan, çok eski"],[11,1,"KASA","Para saklanan çelik dolap"],[36,1,"SELA","Minarede cuma ya da ölüm için okunan dua"],[29,1,"GİTAR","Altı telli çalgı"],[22,1,"HAKİKİ","Gerçek"],[15,1,"BİZ","Konuşanın kendisiyle birlikte olanlar"],[47,1,"KAT","Binada iki döşeme arası"]],
+[[9,0,"EKONOMİ","Üretim ve tüketim etkinlikleri"],[17,0,"KÜP","Altı kare yüzlü cisim"],[21,0,"YEL","Rüzgâr"],[29,0,"ART","Bir şeyin arkası, gerisi"],[33,0,"ESİN","Sanatçıya gelen yaratıcı duygu"],[41,0,"TÜM","Bir şeyin hepsi"],[45,0,"RAF","Üzerine eşya konan yatay tahta"],[51,0,"ARABA","Tekerlekli kara taşıtı"],[57,0,"TALİMAT","Yönerge"],[33,1,"ETÜT","Ön araştırma; ders çalışma saati"],[10,1,"KÜRSÜ","Konuşmacının çıktığı yüksek yer"],[11,1,"OPTİMAL","En uygun"],[13,1,"OYA","İplikle işlenen ince kenar süsü"],[45,1,"RAM","Bilgisayarın geçici belleği; boyun eğen"],[14,1,"MERHABA","Karşılaşınca söylenen selam"],[15,1,"İLTİFAT","Övücü, güzel söz"]],
+[[9,0,"ARKADAŞ","Sevilen, birlikte vakit geçirilen kişi"],[19,0,"İLERİ","Ön taraf"],[25,0,"MAŞA","Kor tutmaya yarayan iki kollu alet"],[35,0,"İNEK","Süt veren dişi sığır"],[41,0,"NAL","Atın ayağına çakılan demir"],[45,0,"SOY","Aynı atadan gelenler"],[49,0,"İYİ","İstenen nitelikte olan"],[53,0,"ELA","Sarıya çalan kahverengi göz rengi"],[58,0,"AKTRİS","Kadın oyuncu"],[9,1,"ARMONİ","Seslerin uyumu"],[42,1,"AYA","Avuç içi"],[11,1,"KİŞİLİK","Karakter, şahsiyet"],[12,1,"ALAN","Açık, düz yer"],[37,1,"ESER","Yapıt; iz"],[38,1,"KOLİ","İçine eşya konan karton kutu"],[15,1,"ŞİŞ","Et dizilen sivri uzun çubuk"],[47,1,"YAS","Ölüm sonrası tutulan matem"]]
+];
+
+</script>
+<script>
 {
 const TRIES = 6;
 const KEYS = { q: ['ERTYUIOPĞÜ', 'ASDFGHJKLŞİ', '>ZCVBNMÖÇ<'], f: ['FGĞIODRNHP', 'UİEAÜTKMLYŞ', '>JÖVCÇZSB<'], genis: ['ERTYUIİOP', 'ASDFGHJKL', 'ZCVBNMÖÇ', '>ĞÜŞ<'] };
@@ -909,6 +1009,7 @@ const mem = {};
 /* Bozulmuş ya da dışarıdan değiştirilmiş kayıt oyunu açılmaz yapmasın, sayfaya kod da sokamasın:
    her kaydın biçimi okunurken denetlenir, uymayan parça atılır ve o bölüm baştan başlar */
 const isWord = w => typeof w === 'string' && /^[A-ZÇĞİÖŞÜ]{3,7}$/.test(w);
+const isCen = v => isPlain(v) && Number.isInteger(v.no) && v.no >= 0 && v.no < 1000 && typeof v.h === 'string' && /^[A-ZÇĞİÖŞÜ.]{56}(.{8})?$/.test(v.h) && [v.acik, v.done].every(l => Array.isArray(l) && l.every(x => Number.isInteger(x) && x >= 0 && x < 1000));
 const isPlain = v => !!v && typeof v === 'object' && !Array.isArray(v);
 function scrub(v, deep = 0) {
   if (typeof v === 'string') return /[<>"&]/.test(v) || v.length > 200 ? '' : v;
@@ -929,6 +1030,7 @@ function sane(k, raw) {
   const v = scrub(raw);
   if (/^(altin|puan|rekor|tanitim)$/.test(k)) return typeof raw === 'number' && v >= 0 ? Math.floor(v) : undefined;
   if (k === 'son') return Number.isInteger(v) && v >= 3 && v <= 7 ? v : undefined;
+  if (k === 'cengel') return isCen(v) ? v : undefined;
   if (k === 'hediye' || k === 'destek') return typeof v === 'string' ? v : undefined;
   if (k === 'ayar') return isPlain(v) ? Object.fromEntries(Object.entries(v).filter(([a, x]) => a === 'keys' ? x === 'q' || x === 'f' : typeof x === (['theme', 'motif', 'tas'].includes(a) ? 'string' : 'boolean'))) : undefined;
   if (/oyun/.test(k)) {
@@ -1142,6 +1244,7 @@ const usable = o => o && words[o.word.length]?.valid.has(o.word) && (!o.word2 ||
 /* Modu değiştirir, kayıtlı oyunu yükler */
 function load(m, size) { mode = m; if (size) n = size; g = m === 'timed' ? null : store.get(slot(), null); if (!usable(g) || m === 'mean' && !words[g.word.length].info.has(g.word)) g = null; if (g) { g = { ...fresh(g.word), ...g }; n = g.word.length; } }
 function show() {
+  cenOff();
   $('home').hidden = true; $('game').hidden = false; $('over').hidden = true; drawBackdrop();
   drawCoins(); draw(); drawInfo();
 }
@@ -1292,10 +1395,226 @@ function home() {
   settle();
   clearInterval(timer); race = null; stopConfetti();
   $('home').hidden = false; $('game').hidden = true; $('over').hidden = true; drawBackdrop();
+  cenOff();
   g = null; mode = 'free';
   showTab('play');
   drawSizes();
 }
+
+/* Çengel bulmaca. Kelimeler ve ipuçları cengel.js'te: [başladığı kare, yön (0 sağa, 1 aşağı), kelime, ipucu], ızgara 8 x 8.
+   Kayıt: { no: açık bulmaca, h: 64 karenin harfleri (nokta boş), acik: altınla açılan kareler, done: biten bulmacalar } */
+const CEN = { open: 10, word: 30, prize: 20, pure: 10, points: 15 };
+const CENS = typeof CENGEL === 'undefined' ? [] : CENGEL;
+let z = null;  // { no, w: kelimeler, sol: { kare: harf }, h: harfler, acik, k: seçili kelime, at: seçili kare, end: bitti mi }
+const NONE = '.'.repeat(64);
+/* İlk denemede ızgara 7 x 8'di: o kayıttan yalnızca biten bulmacalar alınır */
+const cenSave = () => { const s = { no: 0, h: NONE, acik: [], done: [], ...store.get('cengel', {}) }; return s.h.length === 64 ? s : { ...s, h: NONE, acik: [] }; };
+const cenKeep = () => store.set('cengel', { ...cenSave(), no: z.no, h: z.h.join(''), acik: z.acik });
+const cenOk = w => w.cells.every(c => z.h[c] === z.sol[c]);
+const cenLock = c => z.acik.includes(c) || z.w.some(w => w.cells.includes(c) && cenOk(w));
+const cenGo = w => w.cells.find(c => z.h[c] === '.') ?? w.cells.find(c => !cenLock(c)) ?? w.cells[0];
+const cenWords = b => b.map(([a, d, w, m]) => ({ d, w, m, from: a - (d ? 8 : 1), cells: [...w].map((_, i) => a + i * (d ? 8 : 1)) }));
+function cenCard(card) {
+  $('m-cengel').hidden = !CENS.length;
+  const s = cenSave(), on = s.h !== NONE && !s.done.includes(s.no), left = s.done.length;
+  $('m-cengel').innerHTML = card(art('<rect x="4" y="4" width="40" height="40" rx="6" fill="#fff"/><path d="M4 10a6 6 0 0 1 6-6h7v13H4ZM30.5 30.5H44V38a6 6 0 0 1-6 6h-7.5Z" fill="#d8412b"/><path d="M7.5 7.5l6 3-6 3Z" fill="#fff"/><path d="M17.3 4v40M30.6 4v40M4 17.3h40M4 30.6h40" stroke="#8fa6dd" stroke-width="2"/><path d="M21 28l3-8 3 8M22 25.5h4" stroke="#1b3f9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'), 'Çengel bulmaca<span>Yeni</span>', on ? `${s.no + 1}. bulmaca yarım kaldı, kaldığın yerden sür` : left ? `İpucunu oku, kareleri doldur. ${left}\u00a0/\u00a0${CENS.length} bitti` : 'İpucunu oku, kareleri doldur');
+}
+function openCengel() {
+  if (!CENS.length) return;
+  const first = store.get('cengel', null) === null, s = cenSave();
+  if (!CENS[s.no] || s.done.includes(s.no)) {
+    const rest = CENS.map((_, i) => i).filter(i => !s.done.includes(i));
+    s.no = rest.length ? rest[0] : pick(CENS.map((_, i) => i).filter(i => i !== s.no)); s.h = NONE; s.acik = [];
+    s.again = !rest.length;
+  }
+  settle(); stopConfetti(); mode = 'cengel'; g = null;
+  const w = cenWords(CENS[s.no]), sol = {};
+  w.forEach(x => x.cells.forEach((c, i) => { sol[c] = x.w[i]; }));
+  z = { no: s.no, w, sol, h: [...s.h].map((c, i) => sol[i] ? c : '.'), acik: s.acik.filter(c => sol[c]), k: 0, at: 0, end: false, again: s.again || s.done.includes(s.no) };
+  z.acik.forEach(c => { z.h[c] = sol[c]; });
+  z.k = Math.max(0, w.findIndex(x => !cenOk(x))); z.at = cenGo(w[z.k]);
+  $('home').hidden = true; $('game').hidden = false; $('over').hidden = true; drawBackdrop();
+  $('game').classList.remove('high'); $('game').classList.add('cengel'); $('board').className = 'cen'; $('board').setAttribute('role', 'group'); $('board').setAttribute('aria-label', 'Çengel bulmaca');
+  $('steps').hidden = $('swap').hidden = $('after').hidden = true; $('ipu').hidden = $('jokers').hidden = $('keys').hidden = false;
+  $('stat').innerHTML = icon('<circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.5a2.8 2.8 0 1 1 4 2.5c-.9.5-1.3 1-1.3 2M12 17.2v.1"/>'); $('stat').setAttribute('aria-label', 'Nasıl oynanır?');
+  $('next').textContent = 'Sıradaki bulmaca';
+  cenKeep(); drawCoins(); cenDraw(); cenKeys();
+  if (z.w.every(cenOk)) return cenDone();  // uygulama son harfte kapandıysa
+  if (first) box('cengel');
+}
+/* Başka moda ya da ana ekrana geçerken tahtayı eski haline döndürür */
+function cenOff() {
+  if (!z) return;
+  z = null; $('ipu').hidden = true; $('game').classList.remove('cengel');
+  $('board').className = ''; $('board').innerHTML = ''; $('board').removeAttribute('role'); $('board').removeAttribute('aria-label');
+  $('stat').innerHTML = icon('<path d="M5 20v-7M12 20V4M19 20v-11"/>'); $('stat').setAttribute('aria-label', 'İstatistik');
+}
+const ARROW = ['<path d="M5 3l15 9-15 9Z"/>', '<path d="M3 5l9 15 9-15Z"/>'];
+/* Karenin içindeki küçük ipucu: iki anlam varsa ilki yazılır */
+function cenClue(w, cls) {
+  const t = w.m.split(';')[0].trim();
+  return `<span class="y ${w.d ? 'asa' : 'sag'} ${cls}" aria-hidden="true"><em lang="tr" class="${t.length > 26 ? 'k' : t.length > 13 ? 'o' : ''}">${esc(t)}</em><svg viewBox="0 0 24 24">${ARROW[w.d]}</svg></span>`;
+}
+function cenDraw() {
+  const cur = z.w[z.k], done = z.w.map(cenOk);
+  $('board').innerHTML = Array.from({ length: 64 }, (_, c) => {
+    if (z.sol[c]) {
+      const ok = cenLock(c), l = z.h[c] === '.' ? '' : z.h[c];
+      return `<button tabindex="-1" data-c="${c}" class="tile ${ok ? 'yes' : ''} ${!z.end && cur.cells.includes(c) ? 'w' : ''} ${!z.end && c === z.at ? 'at' : ''}" aria-label="${Math.floor(c / 8)}. sıra ${c % 8}. sütun, ${l || 'boş'}${ok ? ', doğru' : ''}">${l}</button>`;
+    }
+    const mine = z.w.map((w, i) => [w, i]).filter(([w]) => w.from === c);
+    if (!mine.length) return '<span class="ok1 bos"><svg viewBox="-24 -56 48 92" aria-hidden="true"><use href="#lale"/></svg></span>';
+    return `<button tabindex="-1" data-c="${c}" class="ok1 ${mine.length > 1 ? 'iki' : ''}" aria-label="İpucu: ${mine.map(([w]) => `${w.d ? 'aşağı' : 'sağa'} ${esc(w.m)}`).join('; ')}">${mine.map(([w, i]) => cenClue(w, i === z.k && !z.end ? 'sec' : done[i] ? 'bitti' : '')).join('')}</button>`;
+  }).join('');
+  $('title').innerHTML = `Bulmaca ${z.no + 1}<small>${done.filter(Boolean).length} / ${z.w.length} kelime</small>`;
+  const side = d => icon(`<path d="${d}"/>`);
+  if (!$('ipu').firstChild) $('ipu').innerHTML = '<p aria-live="polite"></p>';
+  const p = $('ipu').firstChild, text = `<span>${esc(cur.m)}</span><small>${cur.d ? 'Aşağı' : 'Sağa'}, ${cur.w.length} harf${done[z.k] ? ', bulundu' : ''}</small>`;
+  if (p.dataset.t !== text) { p.dataset.t = text; p.innerHTML = text; p.className = cur.m.length > 26 ? 'uzun' : ''; }
+  const joke = (id, i, name, cost) => `<button data-c="${id}" class="${coins() < cost ? 'poor' : ''}" aria-label="${name}, ${cost} altın">${JOKERS[i].icon}<span>${name}<small>${COIN}${cost}</small></span></button>`;
+  $('jokers').innerHTML = `<button class="git" data-git="-1" aria-label="Önceki ipucu">${side('M15 5l-7 7 7 7')}</button>` + joke('open', 0, 'Harf aç', CEN.open) + joke('word', 0, 'Kelimeyi aç', CEN.word) + `<button class="git" data-git="1" aria-label="Sonraki ipucu">${side('M9 5l7 7-7 7')}</button>`;
+}
+function cenKeys() {
+  const rows = layout();
+  $('keys').classList.toggle('big', rows.length > 3);
+  $('keys').innerHTML = rows.map(r => '<div>' + [...r].map(c => c === '<' ? '<button class="wide" data-k="Enter" aria-label="Sonraki ipucu">İleri</button>' : c === '>' ? '<button class="wide" data-k="Backspace" aria-label="Harf sil">Sil</button>' : `<button data-k="${c}">${c}</button>`).join('') + '</div>').join('');
+}
+function cenPick(k, at) { z.tail = null; z.pend = []; z.k = k; z.at = at ?? cenGo(z.w[k]); cenSkip(); cenDraw(); }
+/* İmlecin atladığı yeşil harfler. Oyuncu kelimeyi baştan sona yazarsa bunlar yutulur, yanlış kareye düşmez.
+   pend: yazılan harf hem yeşil harfe hem boş kareye uyunca boş kareye konur, baştan yazılıyorsa geri kalanı burada bekler */
+function cenSkip(from = -1) {
+  const cells = z.w[z.k].cells, i = cells.indexOf(z.at); let a = i;
+  while (a > from + 1 && cenLock(cells[a - 1])) a--;
+  z.skip = [...(z.pend || []), ...cells.slice(a, i).map(c => z.h[c])];
+}
+/* Bitmemiş sıradaki ipucuna geçer; hepsi bittiyse sıradan gider */
+function cenStep(by) {
+  const len = z.w.length;
+  for (let i = 1; i <= len; i++) { const k = (z.k + by * i + len * i) % len; if (!cenOk(z.w[k])) return cenPick(k); }
+}
+function cenTap(c) {
+  if (!z || z.end) return;
+  if (!z.sol[c]) {  // ipucu karesi: iki ipucu varsa her dokunuşta öbürü
+    const mine = z.w.map((w, i) => i).filter(i => z.w[i].from === c);
+    if (mine.length) cenPick(mine[(mine.indexOf(z.k) + 1) % mine.length]);
+    return;
+  }
+  const mine = z.w.map((w, i) => i).filter(i => z.w[i].cells.includes(c));
+  if (c === z.at && mine.length > 1) return cenPick(mine.find(i => i !== z.k), c);
+  cenPick(mine.includes(z.k) ? z.k : mine.find(i => !cenOk(z.w[i])) ?? mine[0], c);
+}
+function cenMove(key) {
+  const [dx, dy] = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[key] || [0, 0];
+  let x = z.at % 8, y = Math.floor(z.at / 8);
+  for (;;) {
+    x += dx; y += dy;
+    if (x < 0 || x > 7 || y < 0 || y > 7) return;
+    const c = y * 8 + x;
+    if (!z.sol[c]) continue;
+    const mine = z.w.map((w, i) => i).filter(i => z.w[i].cells.includes(c));
+    return cenPick(mine.find(i => z.w[i].d === (dy ? 1 : 0)) ?? mine[0], c);
+  }
+}
+const cenCell = c => $('board').children[c];
+function cenFx(cells, name) {
+  if (calm.matches) return;
+  cells.forEach((c, i) => { const e = cenCell(c); e.style.animationDelay = name === 'hop' ? i * 50 + 'ms' : ''; e.classList.add(name); });
+}
+function cenPress(k) {
+  if (!z || z.end) return;
+  if (k === 'Enter') return cenStep(1);
+  const w = z.w[z.k], i = w.cells.indexOf(z.at);
+  if (z.tail?.at > Date.now() - 1200 && z.tail.l[0] === k) { z.tail.l.shift(); z.tail.at = Date.now(); return; }  // biten kelimenin son harfleri
+  z.tail = null;
+  if (k === 'Backspace') {
+    let c = z.at; z.pend = [];
+    if (z.h[c] === '.' || cenLock(c)) { const back = w.cells.slice(0, i).reverse().filter(x => !cenLock(x)); c = back.find(x => z.h[x] !== '.') ?? back[0] ?? c; }
+    if (cenLock(c)) return;
+    z.at = c; z.h[c] = '.'; cenSkip(); cenKeep(); return cenDraw();
+  }
+  if (!ALPHABET.includes(k)) return;
+  if (z.skip?.[0] === k && z.sol[z.at] !== k) { z.skip.shift(); return SOUND.key(); }
+  let at = z.at;
+  if (cenLock(at)) at = w.cells.slice(i).find(c => !cenLock(c)) ?? w.cells.find(c => !cenLock(c));
+  if (at === undefined) return say('Bu kelime tamam, sıradakine geç');
+  const wasFull = w.cells.every(c => z.h[c] !== '.');
+  z.pend = z.skip?.[0] === k ? [...z.skip.slice(1), k] : [];
+  z.h[at] = k; SOUND.key();
+  const tail = [...z.pend, ...w.w.slice(w.cells.indexOf(at) + 1)];
+  cenAfter([at], () => {
+    const rest = w.cells.slice(w.cells.indexOf(at) + 1).find(c => !cenLock(c));
+    const full = w.cells.every(c => z.h[c] !== '.');
+    if (full && (!wasFull || rest === undefined)) {  // doldu ama yanlış
+      z.at = w.cells.filter(c => !cenLock(c)).at(-1); z.pend = []; cenSkip(); cenDraw(); SOUND.bad();  // imleç sonda kalır, Sil sondan tek tek siler
+      say('Bu kelime olmadı, bir daha dene');
+      return cenFx(w.cells, 'shake');
+    }
+    z.at = rest ?? w.cells.find(c => z.h[c] === '.') ?? at; cenSkip(w.cells.indexOf(at));
+    cenDraw(); if (!calm.matches) cenCell(at).classList.add('pop');
+  });
+  if (!z.end && cenOk(w)) z.tail = { l: tail, at: Date.now() };
+}
+/* Kareler değişti: yeni tamamlanan kelimeleri kutlar, yoksa els çalışır */
+function cenAfter(cells, els) {
+  const got = z.w.filter(w => w.cells.some(c => cells.includes(c)) && cenOk(w));
+  cenKeep();
+  if (!got.length) return els();
+  const book = store.get('defter', []), add = got.filter(w => w.cells.some(c => !z.acik.includes(c)) && words[w.w.length]?.info.has(w.w) && !book.includes(w.w)).map(w => w.w);
+  if (add.length) store.set('defter', [...add, ...book]);
+  if (z.w.every(cenOk)) { z.end = true; cenDraw(); return cenDone(); }
+  SOUND.coin();
+  if (cenOk(z.w[z.k])) cenStep(1); else { const i = z.w[z.k].cells.indexOf(z.at); z.at = z.w[z.k].cells.slice(i + 1).find(c => !cenLock(c)) ?? cenGo(z.w[z.k]); cenSkip(i); cenDraw(); }
+  got.forEach(w => cenFx(w.cells, 'hop'));
+}
+function cenJoker(id) {
+  if (!z || z.end) return;
+  const w = z.w[z.k], cost = CEN[id];
+  if (cenOk(w)) return say('Bu kelime tamam, sıradakine geç');
+  if (coins() < cost) { SOUND.bad(); return say(`${cost} altın gerekli, ${coins()} altının var`); }
+  const cells = id === 'word' ? w.cells.filter(c => !cenLock(c)) : [cenLock(z.at) ? w.cells.find(c => !cenLock(c)) : z.at];
+  cells.forEach(c => { z.h[c] = z.sol[c]; z.acik.push(c); });
+  pay(-cost); SOUND.joker();
+  cenAfter(cells, () => { z.at = cenGo(w); cenSkip(); cenDraw(); cenFx(cells, 'pop'); });
+}
+/* Son kelime de bulundu: önce kayıt ve ödül, sonra gösteri */
+function cenDone() {
+  const s = cenSave(), mine = z, pure = !z.acik.length;
+  z.end = true; held = coins(); z.prize = 0; z.extra = [];
+  if (!s.done.includes(z.no)) {
+    store.set('cengel', { ...s, done: [...s.done, z.no] });
+    z.prize = CEN.prize + (pure ? CEN.pure : 0); pay(z.prize);
+    z.extra = [...addPoints(CEN.points), ...giveBadges()];
+  }
+  $('ipu').hidden = $('jokers').hidden = $('keys').hidden = true; $('after').hidden = false;
+  cenDraw(); SOUND.won(); confetti();
+  cenFx(Object.keys(z.sol).map(Number), 'hop');
+  setTimeout(() => { if (z === mine) cenEnd(); }, calm.matches ? 0 : 1500);
+}
+function cenEnd() {
+  const all = cenSave().done.length, k = z.acik.length;
+  $('over').innerHTML = `<div class="card"><div class="top">${FLOWERS.won}<h2 id="overt">Bulmaca bitti!</h2><p>${z.w.length} kelime, ${k ? `${k} harfi altınla açtın` : 'hepsini kendin buldun'}.</p>
+      <button class="x" id="hide" aria-label="Kapat, bulmacaya bak">${icon('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
+    <div class="acts"><button class="go" id="again">Sıradaki bulmaca</button><button id="copy">${shareLabel()}</button></div>
+    <div class="body">${z.prize ? `<div class="prize"><span class="coin">${COIN}+${z.prize} altın</span>${k ? 'Harf açmadan bitirirsen ' + CEN.pure + ' altın daha var' : `bulmaca ${CEN.prize}, harf açmadan ${CEN.pure}`}</div>` : '<p class="note">Bu bulmacanın ödülünü daha önce aldın.</p>'}${extraHtml(z.extra)}${z.prize ? gainHtml(CEN.points) : ''}
+      <div class="mean"><div class="bulunan">${z.w.map(w => `<span><b>${w.w}</b>${cfg.english ? `<span lang="en">${esc(words[w.w.length]?.info.get(w.w)?.[1] || '')}</span>` : ''}</span>`).join('')}</div></div>
+      <p class="note">${all >= CENS.length ? 'Bütün bulmacaları bitirdin. Eskilerini ödülsüz yeniden çözebilirsin.' : `${CENS.length} bulmacadan ${all} tanesi bitti.`}</p></div></div>`;
+  $('over').hidden = false;
+  $('again').onclick = next;
+  $('hide').onclick = () => { $('over').hidden = true; $('next').focus({ preventScroll: true }); reveal($('next'), $('game')); };
+  $('copy').onclick = () => share(`${OYUN}, çengel bulmaca ${z.no + 1}: ${z.w.length} kelimeyi ${k ? `${k} harf açarak` : 'hiç harf açmadan'} buldum`);
+  $('again').focus({ preventScroll: true });
+  reveal($('again'), $('over'));
+  flyCoins();
+}
+function cenHow() {
+  const t = (l, c = '') => `<span class="tile ${c}">${l}</span>`, no = '<span></span>', a = d => `<span class="ok1"><span class="y ${d ? 'asa' : 'sag'} sec"><em>Evcil hayvan</em><svg viewBox="0 0 24 24">${ARROW[d]}</svg></span></span>`;
+  return head('Çengel bulmaca') + `<div class="cenor cen" aria-hidden="true">${a(0)}${t('K', 'w')}${t('E', 'w')}${t('', 'at')}${t('', 'w')}</div>
+    <p>İpucu yazan kareye ya da boş bir kareye dokun. İpucu altta büyük yazıyla çıkar, kelimeyi okun gösterdiği yöne yaz.</p>
+    <p>Doğru kelime yeşile döner. Aynı kareye bir daha dokunursan öbür yöndeki kelimeye geçer.</p>
+    <p class="note">Takılınca <b>Harf aç</b> ${CEN.open} altın, <b>Kelimeyi aç</b> ${CEN.word} altın. Bulmacayı bitirince ${CEN.prize} altın, hiç harf açmadan bitirirsen ${CEN.pure} altın daha kazanırsın. İstediğin an çık, kaldığın yerden sürer.</p>
+    <button class="go2" data-x>Tamam</button>`;
+}
+$('board').addEventListener('click', e => { const b = z && e.target.closest('[data-c]'); if (b) cenTap(+b.dataset.c); });
 
 /* Ana ekranın alt menüsü */
 const TABS = [['play', 'Oyna', '<path d="M7 4.5v15l12-7.5Z" fill="currentColor"/>'], ['quest', 'Görevler', '<path d="M10.5 6H20M10.5 12H20M10.5 18H20M3.5 6l1.5 1.5L7.5 4.5M3.5 12l1.5 1.5 2.5-3M3.5 18l1.5 1.5 2.5-3"/>'], ['shop', 'Mağaza', '<path d="M4 9h16l-1.2 11H5.2ZM8 9V7a4 4 0 0 1 8 0v2"/>'], ['me', 'Profil', '<circle cx="12" cy="8" r="4"/><path d="M4 20.5c1-4.5 4-6 8-6s7 1.5 8 6"/>']];
@@ -1329,6 +1648,7 @@ function drawSizes() {
   $('m-topic').innerHTML = card(ART.topic, 'Konulu kelimeler', store.get('konular', []).length ? `Konudan kelime bul, ${store.get('konular', []).length}\u00a0paketin\u00a0var` : 'Hayvan, yemek gibi bir konudan');
   $('m-friend').innerHTML = card(ART.friend, 'Arkadaşına sor', 'Kodla kelime gönder, o bulsun');
   $('m-quiz').innerHTML = card(ART.quiz, 'İngilizce testi', 'Bulduğun kelimelerin İngilizcesi');
+  cenCard(card);
   const mark = (pic, name, text) => `${pic}<span><b>${name}</b><small>${text}</small></span>`;
   $('m-book').innerHTML = mark(ART.book, 'Kelime defteri', `${store.get('defter', []).length} kelime`);
   $('m-badges').innerHTML = mark(ART.badges, 'Rozetler', `${store.get('rozet', []).length} / ${BADGES.length}`);
@@ -1485,6 +1805,7 @@ addEventListener('pointerdown', () => hurry?.(), true);
 addEventListener('keydown', e => { if (hurry && !e.repeat) { e.preventDefault(); e.stopImmediatePropagation(); hurry(); } }, true);  // aynı tuş açılan karttaki düğmeye geçmesin
 let sendNext = false;  // harfler dönerken basılan Gir, dönüş bitince işlenir
 function press(k) {
+  if (z) return cenPress(k);
   if (!g || over() || race?.done) return;
   if (k === 'Enter') { if (busy) sendNext = g.cur.length === n; else submit(); return; }
   const at = open2().map(b => b.row);
@@ -1721,6 +2042,7 @@ function nextLabel() {
   return !won() ? 'Yeniden dene' : n < 7 ? 'Devam et' : `${lap()}. tura başla`;
 }
 function showEnd() {
+  if (z) return cenEnd();
   if (!g.prize) g.prize = { total: 0, why: '' };  // uygulama tam oyun biterken kapandıysa ödül yazılmamış olabilir
   const w = won(), k = g.used.length;
   const praise = ['Tek seferde!', 'Müthiş!', 'Harika!', 'Çok iyi!', 'Güzel!', 'Son anda!', 'Joker kurtardı!'][g.rows.length - 1];
@@ -1786,6 +2108,7 @@ async function share(text) {
 function next() {
   settle();
   stopConfetti();
+  if (z) return openCengel();
   if (mode === 'climb') return climb();
   if (mode === 'topic') return openTopic(topic);
   if (mode === 'mean') return openMean();
@@ -1887,7 +2210,7 @@ function howHtml() {
 }
 /* İlk kez gelen oyuncuya anlatımı bir kez gösterir; hesaptaki kayıt gelmeden karar vermez */
 function welcome() {
-  if (!words[5] || state === 'wait' || !$('load').hidden || g || document.querySelector('dialog[open]') || store.get('tanitim', 0)) return;
+  if (!words[5] || state === 'wait' || !$('load').hidden || g || z || document.querySelector('dialog[open]') || store.get('tanitim', 0)) return;
   store.set('tanitim', 1);
   if (!counts().won && !SIZES.some(z => stats(z.s).played)) box('how');
 }
@@ -1898,7 +2221,8 @@ function levelHtml() {
 }
 function drawBox() {
   const el = $('boxin'), top = el.scrollTop;
-  if (view === 'book') {
+  if (view === 'cengel') el.innerHTML = cenHow();
+  else if (view === 'book') {
     const c = store.get('defter', []).length, all = SIZES.reduce((a, z) => a + (words[z.s]?.answers.length || 0), 0);
     el.innerHTML = head('Kelime defteri') + (c ? `<p class="note">${all.toLocaleString('tr')} kelimeden ${c} tanesini buldun.</p><input id="find" type="search" placeholder="Kelime ya da anlam ara" aria-label="Defterde ara" autocomplete="off"><div class="book" id="rows">${bookRows()}</div>`
       : `<div class="empty2">${ART.book}<b>Defterin henüz boş</b><p class="note">Bulduğun her kelime anlamı ve İngilizcesiyle burada birikir.</p></div>`);
@@ -2012,7 +2336,7 @@ function drawShop(focus) {
     <h3>Taş görünümleri</h3><div class="goods">${[...TILES].sort((a, b) => b.cost - a.cost).map(t => good('tas', t, t.name, t.cost, `<span class="pic tiles" aria-hidden="true">${[['K', ''], ['A', 'yes'], ['Ş', 'near']].map(([c, k]) => `<span class="tile d d-${t.id} ${k}">${c}</span>`).join('')}</span>`)).join('')}</div>
     <h3>Renkler</h3><div class="goods">${[...THEMES].sort((a, b) => b.cost - a.cost).map(t => good('theme', t, t.name, t.cost, `<span class="pic" style="background:${t.c}"></span>`)).join('')}</div>`;
   drawCoins();
-  $('shopin').scrollTop = top; if (!g) scrollTo(0, page);
+  $('shopin').scrollTop = top; if (!g && !z) scrollTo(0, page);
   if (focus) $('shopin').querySelector(focus)?.focus({ preventScroll: true });
 }
 /* Sahip olunanı kullanır; olunmayanı ilk seferde sorar, ikincide satın alır */
@@ -2034,7 +2358,7 @@ function take(kind, id, cost) {
 }
 /* Oyun sürerken pencerede, ana ekranda kendi sekmesinde açılır */
 function shop() {
-  if (!g) return showTab('shop');
+  if (!g && !z) return showTab('shop');
   ask = ''; $('shop').append($('shopin')); drawShop(); $('shop').showModal(); $('shopin').scrollTop = 0;
 }
 $('shopin').onclick = e => {
@@ -2165,7 +2489,7 @@ $('dlgin').onclick = e => {
   const again = b.id ? '#' + b.id : sw ? `[data-sw=${sw}]` : keys ? `[data-keys=${keys}]` : `[data-tema-id=${temaId}]`;
   $('dlgin').querySelector(again).focus({ preventScroll: true });
   $('dlgin').scrollTop = top;
-  if (g) { if (!busy) draw(); } else drawSizes();
+  if (z) { cenDraw(); cenKeys(); } else if (g) { if (!busy) draw(); } else drawSizes();
 };
 
 /* Olaylar */
@@ -2195,7 +2519,7 @@ $('keys').onpointerdown = e => {
   press(k);
   if (k === 'Backspace') { const start = Date.now(); hold = setInterval(() => { if (Date.now() - start > 380) press(k); }, 90); }
 };
-phone.addEventListener('change', () => { if (g && !busy) draw(); });
+phone.addEventListener('change', () => { if (z) cenKeys(); if (g && !busy) draw(); });
 ['pointerup', 'pointercancel', 'blur'].forEach(t => addEventListener(t, letGo));
 $('keys').oncontextmenu = e => e.preventDefault();
 $('keys').onclick = e => { const b = e.target.closest('button'); if (b && !e.detail) press(b.dataset.k); };  // ekran okuyucu ve klavye odağı
@@ -2208,6 +2532,7 @@ $('m-friend').onclick = () => box('friend');
 $('m-book').onclick = () => box('book');
 $('m-badges').onclick = () => box('badges');
 $('m-mean').onclick = openMean;
+$('m-cengel').onclick = openCengel;
 $('m-duo').onclick = openDuo;
 $('cal').onclick = e => {
   const b = e.target.closest('button');
@@ -2224,7 +2549,7 @@ $('m-how').onclick = () => box('how');
 $('box').addEventListener('close', () => { if (!g) drawSizes(); });
 $('box').onclick = e => { if (e.target === $('box')) $('box').close(); };
 $('play').onclick = () => open(+$('play').dataset.n);
-$('jokers').onclick = e => { const b = e.target.closest('button'); if (b) joker(b.dataset.j); };
+$('jokers').onclick = e => { const b = e.target.closest('button'); if (b) b.dataset.git ? cenStep(+b.dataset.git) : b.dataset.c ? cenJoker(b.dataset.c) : joker(b.dataset.j); };
 $('next').onclick = next;
 $('swap').onclick = swap;
 $('set1').innerHTML = GEAR + 'Ayarlar'; $('set2').innerHTML = GEAR;
@@ -2235,6 +2560,7 @@ $('gift').onclick = () => box('wheel');
 $('show').onclick = showEnd;
 $('over').onclick = e => { if (e.target === $('over')) $('hide').click(); };
 $('stat').onclick = () => {
+  if (z) return box('cengel');
   $('dlgin').innerHTML = `<h2>${n} harfli istatistik</h2><p class="note">${n} harfli oynadığın bütün oyunlar. Seri, üst üste bulduğun kelime sayısı.</p>${statsHtml(-1)}<div class="acts"><button id="close">Kapat</button></div>`;
   $('dlg').showModal();
 };
@@ -2245,6 +2571,14 @@ function allStats(z) {
 $('m-stat').onclick = () => { allStats(+store.get('son', 5)); $('dlg').showModal(); };
 $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
 addEventListener('keydown', e => {
+  if (z && !e.ctrlKey && !e.metaKey && !e.altKey && !document.querySelector('dialog[open]') && $('over').hidden) {
+    if (z.end) { if (e.key === 'Enter' && document.activeElement?.tagName !== 'BUTTON') { e.preventDefault(); next(); } return; }
+    if (e.key.startsWith('Arrow')) { e.preventDefault(); return cenMove(e.key); }
+    if (e.key === 'Enter' && document.activeElement?.closest?.('header,#ipu,#jokers')) return;
+    if (e.key === 'Enter' || e.key === 'Backspace') { e.preventDefault(); if (!e.repeat || e.key === 'Backspace') cenPress(e.key); }
+    else if (e.key.length === 1) cenPress(up(e.key));
+    return;
+  }
   if (e.key === 'Escape' && !$('over').hidden) return $('hide').click();
   if (!g || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || !$('over').hidden) return;
   if (e.key === 'Enter' && over()) { if (document.activeElement?.tagName !== 'BUTTON' && !busy && mode !== 'timed') { e.preventDefault(); next(); } return; }
@@ -2302,6 +2636,7 @@ function merge(far, near) {
     const a = far[k], b = near[k];
     if (a == null) out[k] = b;
     else if (b == null || k === 'son') continue;
+    else if (k === 'cengel') { const done = [...new Set([...a.done, ...b.done])], full = o => o.h.replace(/\./g, '').length; out[k] = { ...later(a, b, o => [o.done.length, full(o)]), done }; }
     else if (k === 'ayar') out[k] = synced.rev ? b : a;
     else if (Array.isArray(a)) out[k] = [...new Set([...a, ...b])];
     else if (typeof a === 'number') out[k] = Math.max(a, b);
@@ -2404,6 +2739,13 @@ if (self === top) {
   sync();
 }
 
+/* Eski telefon (güncellenmemiş WebView): alan ölçüsünü CSS bilmez, tahtanın boyu buradan verilir */
+if (!window.CSS?.supports?.('width', '1cqw')) {
+  const alan = document.querySelector('.area'), olc = () => {
+    alan.style.setProperty('--aw', alan.clientWidth + 'px'); alan.style.setProperty('--ah', alan.clientHeight + 'px');
+  };
+  new ResizeObserver(olc).observe(alan); olc();
+}
 applyCfg();
 drawSizes();
 if (location.hash.startsWith('#kayit=')) {
