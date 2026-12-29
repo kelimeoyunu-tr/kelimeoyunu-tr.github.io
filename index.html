@@ -619,7 +619,7 @@ const KONULAR = [
    Oyun veri toplamaya, reklam göstermeye ya da satış yapmaya başlarsa bu metinler ÖNCE güncellenmeli.
    KUNYE: herkesin göreceği ad ve e-posta. Boşken sayfalarda "henüz eklenmedi" yazar; Google Play'e boş yüklenmemeli. */
 const KUNYE = { ad: 'Serdar Kerim Kılıç ve Mehmet Alperen Doğan', eposta: 'harfbaz.oyun@gmail.com' };
-const TARIH = '27.12.2026';
+const TARIH = '29.12.2026';
 const AD = KUNYE.ad || '<span class="eksik">henüz eklenmedi</span>', EPOSTA = KUNYE.eposta || '<span class="eksik">henüz eklenmedi</span>';
 /* Apache ve OFL, lisans metninin bir kopyasının uygulamayla birlikte verilmesini ister */
 const LISANS = {
@@ -726,44 +726,49 @@ DISCLAIMER THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, 
 };
 /* Her sayfa: ad, giriş cümlesi, kartlar [başlık, paragraflar...] */
 const METIN = {
-  kvkk: { ad: 'KVKK aydınlatma metni', giris: 'Oyun senden kişisel bilgi istemez. Kişisel verin yalnızca bize e-posta yazarsan işlenir.', kart: [
+  kvkk: { ad: 'KVKK aydınlatma metni', giris: 'Oyun senden kişisel bilgi istemez. Kişisel verin yalnızca bize yazarsan, mağazada yorum bırakırsan ya da deneme grubuna katılırsan işlenir.', kart: [
     ['Veri sorumlusu', `Unvan / ad soyad: ${AD}`, `E-posta: ${EPOSTA}`, 'Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu\'nun (KVKK) 10. maddesi uyarınca hazırlandı.'],
-    ['İşlenen kişisel veriler', 'Oyunda: ad, e-posta, telefon numarası, konum, fotoğraf ya da rehber bilgisi alınmaz. Hesap açılmaz.', 'Telefonundaki oyun kaydı: altının, bulduğun kelimeler, istatistiklerin, rozetlerin, yarım kalan oyunların ve ayarların yalnızca kendi cihazında tutulur. Geliştirici bu kaydı göremez.', 'Bize yazarsan: e-posta adresin, e-postanda görünen adın ve yazdıkların işlenir.'],
-    ['İşleme amaçları ve hukuki sebepler', 'Soruna, hata bildirimine ya da önerine cevap vermek: meşru menfaat (KVKK m.5/2-f).', 'KVKK başvurunu sonuçlandırmak ve yetkili kurumların taleplerini karşılamak: hukuki yükümlülük (KVKK m.5/2-ç).', 'Açık rızaya dayanan bir işlem yapılmaz, bu yüzden senden açık rıza istenmez.'],
-    ['Kimler görebilir', 'Yazdığın e-postayı yalnızca geliştirici görür. Bilgilerin satılmaz, reklam için kullanılmaz.'],
-    ['Aktarılan taraflar ve yurt dışı aktarım', 'Oyun kaydın geliştiriciye ya da başka bir şirkete gönderilmez.', 'Bize yazdığın e-posta, kullanılan e-posta hizmetinin sunucularında saklanır. Bu sunucular yurt dışında olabilir (KVKK m.9).', 'Oyunu internet sitesinden açarsan, siteyi barındıran GitHub (ABD) güvenlik için IP adresini kaydeder. Geliştirici bu kayıtlara erişemez.', 'Yetkili kamu kurumlarına, kanunen zorunlu olan durumlarda bilgi verilebilir.'],
-    ['Toplama yöntemi', 'Veriler yalnızca sen bize e-posta gönderdiğinde, elektronik ortamda alınır. Oyun arka planda bilgi toplamaz.'],
-    ['Saklama süreleri', 'Oyun kaydı: sen silene ya da oyunu kaldırana kadar cihazında kalır.', 'E-postalar: konu kapandıktan sonra en geç 6 ay içinde silinir. Kanunun daha uzun saklamayı zorunlu tuttuğu durumlar ayrıdır.'],
-    ['Hakların', 'KVKK m.11 uyarınca verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, işlenme amacını ve aktarıldığı kişileri öğrenme, düzeltilmesini, silinmesini ve bunların aktarılan kişilere bildirilmesini isteme, otomatik analizle aleyhine çıkan sonuca itiraz etme ve zararının giderilmesini isteme hakkın vardır.', `Başvurunu şu adrese gönderebilirsin: ${EPOSTA}. Başvurular en geç 30 gün içinde ücretsiz yanıtlanır.`],
+    ['İşlenen kişisel veriler', 'Oyunda: ad, e-posta, telefon numarası, konum, fotoğraf ya da rehber bilgisi alınmaz. Hesap açılmaz.', 'Telefonundaki oyun kaydı: altının, bulduğun kelimeler, istatistiklerin, rozetlerin, yarım kalan oyunların ve ayarların yalnızca kendi cihazında tutulur. Geliştirici bu kaydı göremez.', 'Bize yazarsan: e-posta adresin, e-postanda görünen adın ve yazdıkların işlenir. KVKK başvurusu yaparsan başvuruda verdiğin kimlik ve iletişim bilgilerin de işlenir.',
+      'Google Play\'de yorum yaparsan: yorumunla birlikte görünen adın ve puanın bize de görünür.', 'Oyunun deneme grubuna katılırsan: Google Play deneme listesine eklenmesi için verdiğin e-posta adresin işlenir.'],
+    ['İşleme amaçları ve hukuki sebepler', 'Soruna, hata bildirimine ya da önerine cevap vermek, mağaza yorumlarını okuyup yanıtlamak: meşru menfaat (KVKK m.5/2-f).', 'Deneme sürümünü sana açmak: meşru menfaat (KVKK m.5/2-f).', 'KVKK başvurunu sonuçlandırmak ve yetkili kurumların taleplerini karşılamak: hukuki yükümlülük (KVKK m.5/2-ç).', 'Açık rızaya dayanan bir işlem yapılmaz, bu yüzden senden açık rıza istenmez.'],
+    ['Kimler görebilir', 'Yazdığın e-postayı ve deneme listesini yalnızca oyunun geliştiricileri ve mağaza hesabını yönetenler görür. Bilgilerin satılmaz, reklam için kullanılmaz.', 'Google Play yorumlarını mağazaya giren herkes görebilir.'],
+    ['Aktarılan taraflar ve yurt dışı aktarım', 'Oyun kaydın geliştiriciye ya da başka bir şirkete gönderilmez.', 'E-posta adresimiz Google\'ın Gmail hizmetindedir. Deneme listesi ve yorumlar da Google Play\'de durur. Bu bilgiler, e-postanın iletilmesi ve mağazanın çalışması için Google\'ın yurt dışındaki sunucularında saklanabilir (KVKK m.9).', 'Oyunu internet sitesinden açarsan, siteyi barındıran GitHub (ABD) güvenlik için IP adresini kaydeder. Geliştirici bu kayıtlara erişemez.', 'Yetkili kamu kurumlarına, kanunen zorunlu olan durumlarda bilgi verilebilir.'],
+    ['Toplama yöntemi', 'Veriler yalnızca sen bize yazdığında, yorum yaptığında ya da deneme grubuna katıldığında, elektronik ortamda ve kısmen otomatik yolla alınır. Oyun arka planda bilgi toplamaz.'],
+    ['Saklama süreleri', 'Oyun kaydı: sen silene ya da oyunu kaldırana kadar cihazında kalır.', 'E-postalar: konu kapandıktan sonra en geç 6 ay içinde silinir. Kanunun daha uzun saklamayı zorunlu tuttuğu durumlar ayrıdır.', 'Deneme listesi: deneme bittikten sonra en geç 1 ay içinde silinir. İstersen daha önce de çıkarırız.', 'Yorumlar: sen silene kadar Google Play\'de kalır.'],
+    ['Hakların', 'KVKK m.11 uyarınca verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, işlenme amacını ve aktarıldığı kişileri öğrenme, düzeltilmesini, silinmesini ve bunların aktarılan kişilere bildirilmesini isteme, otomatik analizle aleyhine çıkan sonuca itiraz etme ve zararının giderilmesini isteme hakkın vardır.', `Başvurunu şu adrese gönderebilirsin: ${EPOSTA}. Başvurular en geç 30 gün içinde ücretsiz yanıtlanır.`, 'Başvurunu Türkçe yaz. Adını, soyadını ve ne istediğini belirt. Resmi başvuruda mevzuat T.C. kimlik numarası ve adres de arar. Bu bilgiler yalnızca başvurunu yanıtlamak için kullanılır.'],
   ] },
   gizlilik: { ad: 'Gizlilik politikası', giris: `${OYUN} seni izlemez, reklam göstermez ve kişisel bilgilerini toplamaz. İlerlemen kendi cihazında durur.`, kart: [
+    ['Bu metin kimin için', `Bu politika ${OYUN} oyununun Android uygulamasını ve internet sitesindeki sürümünü kapsar.`, `Geliştirici: ${AD}`],
     ['Hangi veriler, neden', 'Oyun, kaldığın yerden devam edebilmen için ilerlemeni ve ayarlarını cihazında saklar.', 'E-posta yazarsan işlenen bilgiler ve hukuki sebepleri KVKK aydınlatma metninde yazılıdır.'],
     ['Çerezler ve yerel kayıt', 'Reklam ya da analiz çerezi kullanılmaz. İlerlemen cihazının yerel kaydında tutulur. Bu kayıt oyunun çalışması için gereklidir.'],
     ['İzinler', 'Oyun kamera, mikrofon, konum, rehber, bildirim ya da dosya izni istemez.', 'Android uygulamasının internet izni de yoktur, oyun internetsiz çalışır.'],
+    ['Oyundaki yazılımlar', 'Oyunun içinde reklam, analiz, izleme ya da hata raporu gönderen bir yazılım yoktur. Verin hiçbir şirkete satılmaz ve verilmez.'],
+    ['Google Play', 'Oyunu Google Play\'den indirirsen Google; indirme, güncelleme ve çökme gibi bilgileri kendi gizlilik politikasına göre işler. Geliştirici bunları yalnızca kim olduğunu göstermeyen sayılar ve hata raporları olarak görür.', 'Mağazada yaptığın yorum, adın ve puanınla birlikte herkese görünür.'],
     ['Telefonun yedeği', 'Telefonunda yedekleme açıksa Android, ilerlemeni kendi Google hesabının yedeğine koyabilir. Böylece yeni telefonda geri gelebilir.', 'Bu yedeği geliştirici göremez. Yedeklemeyi telefonunun ayarlarından kapatabilirsin.'],
     ['Yedek kodu', "Ayarlar'daki İlerlememi yedekle düğmesi, oyun kaydını senin saklayacağın bir koda çevirir. Kod cihazında hazırlanır, geliştiriciye gönderilmez.", 'Kodda altının, bulduğun kelimeler ve ayarların gibi oyun kaydı bulunur; adın ya da iletişim bilgin bulunmaz. Kodu nerede saklayacağına sen karar verirsin.'],
     ['İnternet sitesi', 'Oyunun site sürümü GitHub Pages üzerinde durur. GitHub güvenlik için IP adresini kaydeder. İlerlemen yine tarayıcında kalır.'],
-    ['Paylaşma', 'Sonucunu ya da kelime kodunu paylaşırsan, yalnızca seçtiğin uygulamaya ve kişiye gider.'],
+    ['Paylaşma', 'Sonucunu ya da kelime kodunu paylaşırsan, yalnızca seçtiğin uygulamaya ve kişiye gider.', 'Kopyala düğmesi yazıyı telefonunun panosuna koyar. Oyun, panonda duran başka bilgileri okumaz.'],
     ['Güvenlik', 'Oyun kaydın geliştiricinin bir sunucusunda durmaz. Oyunda hesap ve şifre yoktur. Cihazının ekran kilidi kaydını da korur.'],
-    ['Çocuklar', 'Oyun 13 yaş ve üstü için hazırlandı. Yaşı ne olursa olsun hiçbir oyuncudan kişisel bilgi istemez. 18 yaşından küçüksen bize velinin bilgisiyle yaz.'],
-    ['Verilerini silme', 'Telefonunun ayarlarından oyunun verilerini temizleyebilir ya da oyunu kaldırabilirsin. İki durumda da cihazındaki ilerlemen silinir.', 'Google yedeğini Google hesabından, sitedeki kaydını tarayıcının site verilerinden silebilirsin.'],
+    ['Çocuklar', 'Oyun genel oyuncu kitlesi için hazırlandı, özellikle çocuklara yönelik değildir. Oynamak için yaş sorulmaz, çünkü oyun hiçbir oyuncudan kişisel bilgi almaz. Reklam, satın alma ya da sohbet de yoktur.', `18 yaşından küçüksen bize velinin bilgisiyle yaz. Çocuğunun bize bilgi gönderdiğini fark eden veliler ${EPOSTA} adresine yazarsa bu bilgiyi sileriz.`],
+    ['Verilerini silme', 'Telefonunun ayarlarından oyunun verilerini temizleyebilir ya da oyunu kaldırabilirsin. İki durumda da cihazındaki ilerlemen silinir.', 'Google yedeğini Google hesabından, sitedeki kaydını tarayıcının site verilerinden silebilirsin.', `Bize gönderdiğin e-postaların silinmesini istersen ${EPOSTA} adresine yazman yeterli.`],
     ['Değişiklikler', 'Oyuna bilgi toplayan bir özellik, reklam ya da satış eklenirse bu metin önce güncellenir. Gerekirse iznin ayrıca istenir.'],
     ['İletişim', `Sorular ve başvurular için: ${EPOSTA}`],
   ] },
   kosul: { ad: 'Kullanım koşulları', giris: 'Oyunu kullanarak bu koşulları kabul etmiş olursun.', kart: [
-    ['Hizmet', `${OYUN}, gizli Türkçe kelimeleri tahmin ettiğin ücretsiz bir oyundur. Bu sürümde reklam ve gerçek parayla satış yoktur.`],
+    ['Hizmet', `${OYUN}, gizli Türkçe kelimeleri tahmin ettiğin ücretsiz bir oyundur. Bu sürümde reklam ve gerçek parayla satış yoktur.`, 'Oyunu Google Play\'den indirdiysen Google Play\'in kendi koşulları da geçerlidir.'],
+    ['Yaş ve veli', 'Oynamak için hesap açman gerekmez ve yaşın sorulmaz. 18 yaşından küçüksen bu koşulları velinle birlikte oku.'],
     ['Altın, joker ve ödüller', 'Altın, joker, tema ve rozetler yalnızca oyunun içinde geçer. Gerçek para değildir, paraya çevrilemez ve başkasına aktarılamaz.', 'Şans çarkı günde bir kez ücretsiz çevrilir ve yalnızca oyun içi ödül verir.'],
     ['İlerlemen', 'İlerlemen cihazında durur. Oyunu kaldırırsan, verilerini silersen ya da cihazın bozulursa kaybolabilir. Kaybolan ilerleme geliştirici tarafından geri getirilemez. Önlem olarak Ayarlar bölümünden yedek kodu alabilirsin.'],
-    ['Kelimeler ve anlamlar', 'Kelime listesi, anlamlar ve İngilizce karşılıklar eğlence içindir. Eksik ya da hatalı olabilir, resmi bir sözlüğün yerini tutmaz.'],
+    ['Kelimeler ve anlamlar', 'Kelime listesi, anlamlar ve İngilizce karşılıklar eğlence içindir. Eksik ya da hatalı olabilir, resmi bir sözlüğün yerini tutmaz.', 'Kelimeler günlük Türkçeden seçildi. Bir kelimenin oyunda bulunması onu onayladığımız ya da özendirdiğimiz anlamına gelmez. Küfür ve hakaret içeren kelimeler çıkarıldı. Rahatsız edici bir kelime görürsen bize yazabilirsin.'],
     ['Kurallar', 'Oyunu bozmak, güvenliğini aşmaya çalışmak ya da başkalarını yanıltacak kopyalarını yayınlamak yasaktır.'],
     ['Fikri haklar', 'Oyunun tasarımı, çizimleri ve anlam yazıları geliştiriciye aittir. Açık kaynaklardan alınan bölümler kendi lisanslarına tabidir. Ayrıntılar Kaynaklar ve lisanslar sayfasında yazılıdır.'],
     ['Sorumluluk', 'Oyun olduğu gibi sunulur, kesintisiz ve hatasız çalışacağı garanti edilmez.', 'Bu koşullar, tüketici olarak kanundan gelen haklarını azaltmaz.'],
-    ['Değişiklikler', 'Oyun ve bu koşullar güncellenebilir. Yeni koşullar bu sayfada yayınlanır ve tarihi değişir.'],
+    ['Değişiklikler', 'Oyun ve bu koşullar güncellenebilir. Yeni koşullar bu sayfada yayınlanır ve tarihi değişir.', 'Oyunun yayını ileride durdurulabilir. Telefonuna kurulu sürüm internetsiz çalıştığı için oynanmaya devam edebilir.'],
     ['Uyuşmazlıklar', 'Türkiye Cumhuriyeti hukuku uygulanır. Tüketici hakem heyetlerine ve tüketici mahkemelerine başvurma hakkın saklıdır.'],
   ] },
   kunye: { ad: 'İletişim ve künye', giris: '', eposta: true, kart: [
     ['Hizmet sağlayıcı', `Unvan / ad soyad: ${AD}`, `E-posta: ${EPOSTA}`],
-    ['Hata, öneri ve kelime bildirimi', 'Oyunda bir hata, yanlış bir anlam ya da eksik bir kelime görürsen bize yazabilirsin. Telefonunun modelini de eklersen sorunu daha çabuk buluruz.'],
+    ['Hata, öneri ve kelime bildirimi', 'Oyunda bir hata, yanlış bir anlam, rahatsız edici ya da eksik bir kelime görürsen bize yazabilirsin. Telefonunun modelini de eklersen sorunu daha çabuk buluruz.'],
     ['Kişisel veri başvuruları', 'KVKK kapsamındaki başvurularını da aynı adrese gönderebilirsin. En geç 30 gün içinde ücretsiz yanıtlanır.'],
     ['Barındırma', 'Android uygulaması tamamen telefonunda çalışır, bir sunucusu yoktur. Site sürümü: GitHub Pages (GitHub, Inc., ABD).'],
   ] },
